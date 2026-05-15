@@ -1,0 +1,84 @@
+INFO - 2026-03-01 22:49:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-03-01 22:51:35 --> [search] ไม่พบข้อมูล: {"month":"02","year":"2026"}
+INFO - 2026-03-01 22:51:40 --> [search] ไม่พบข้อมูล: {"month":"01","year":"2026"}
+INFO - 2026-03-01 22:51:45 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2026-03-01 22:53:12 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2026-03-01 22:53:12 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2026-03-01 22:53:16 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 03, year: 2026, IP: ::1
+INFO - 2026-03-01 22:53:16 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2026-03-01 22:53:20 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 03, year: 2026, IP: ::1
+INFO - 2026-03-01 22:53:20 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2026-03-01 22:53:21 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 03, year: 2026, IP: ::1
+INFO - 2026-03-01 22:53:21 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2026-03-01 22:53:31 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 03, year: 2026, IP: ::1
+INFO - 2026-03-01 22:53:31 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2026-03-01 22:54:01 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2026-03-01 22:54:40 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2026-03-01 22:54:55 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+CRITICAL - 2026-03-01 23:13:11 --> ErrorException: Undefined property: App\Controllers\Api\search_member_controller::$search_member_model
+in APPPATH\Controllers\Api\search_member_controller.php on line 27.
+ 1 APPPATH\Controllers\Api\search_member_controller.php(27): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined property: App\\Controllers\\Api\\search_member_controller::$search_member_model', 'C:\\xampp\\htdocs\\project-root\\app\\Controllers\\Api\\search_member_controller.php', 27, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\search_member_controller->show('038036')
+ 3 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\search_member_controller))
+ 4 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2026-03-01 23:13:26 --> ErrorException: Undefined property: App\Controllers\Api\search_member_controller::$search_member_model
+in APPPATH\Controllers\Api\search_member_controller.php on line 27.
+ 1 APPPATH\Controllers\Api\search_member_controller.php(27): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined property: App\\Controllers\\Api\\search_member_controller::$search_member_model', 'C:\\xampp\\htdocs\\project-root\\app\\Controllers\\Api\\search_member_controller.php', 27, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\search_member_controller->show('038036')
+ 3 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\search_member_controller))
+ 4 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2026-03-01 23:14:45 --> ErrorException: Undefined variable: model
+in APPPATH\Controllers\Api\search_member_controller.php on line 56.
+ 1 APPPATH\Controllers\Api\search_member_controller.php(56): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined variable: model', 'C:\\xampp\\htdocs\\project-root\\app\\Controllers\\Api\\search_member_controller.php', 56, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\search_member_controller->MemberDetail('038036')
+ 3 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\search_member_controller))
+ 4 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2026-03-01 23:14:50 --> ErrorException: Undefined variable: model
+in APPPATH\Controllers\Api\search_member_controller.php on line 56.
+ 1 APPPATH\Controllers\Api\search_member_controller.php(56): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined variable: model', 'C:\\xampp\\htdocs\\project-root\\app\\Controllers\\Api\\search_member_controller.php', 56, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\search_member_controller->MemberDetail('038036')
+ 3 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\search_member_controller))
+ 4 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2026-03-01 23:15:17 --> ErrorException: Undefined variable: model
+in APPPATH\Controllers\Api\search_member_controller.php on line 56.
+ 1 APPPATH\Controllers\Api\search_member_controller.php(56): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined variable: model', 'C:\\xampp\\htdocs\\project-root\\app\\Controllers\\Api\\search_member_controller.php', 56, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\search_member_controller->MemberDetail('038036')
+ 3 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\search_member_controller))
+ 4 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2026-03-01 23:17:01 --> Error: Call to a member function GetMemberByMember() on string
+in APPPATH\Controllers\Api\search_member_controller.php on line 56.
+ 1 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\search_member_controller->MemberDetail('038036')
+ 2 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\search_member_controller))
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2026-03-01 23:18:21 --> ErrorException: Undefined variable: model
+in APPPATH\Controllers\Api\search_member_controller.php on line 56.
+ 1 APPPATH\Controllers\Api\search_member_controller.php(56): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined variable: model', 'C:\\xampp\\htdocs\\project-root\\app\\Controllers\\Api\\search_member_controller.php', 56, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\search_member_controller->MemberDetail('038036')
+ 3 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\search_member_controller))
+ 4 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2026-03-01 23:19:27 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+CRITICAL - 2026-03-01 23:19:28 --> ErrorException: Undefined variable: model
+in APPPATH\Controllers\Api\search_member_controller.php on line 80.
+ 1 APPPATH\Controllers\Api\search_member_controller.php(80): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined variable: model', 'C:\\xampp\\htdocs\\project-root\\app\\Controllers\\Api\\search_member_controller.php', 80, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\search_member_controller->LoanDetail('038036')
+ 3 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\search_member_controller))
+ 4 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2026-03-01 23:20:30 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2026-03-01 23:25:40 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2026-03-01 23:40:29 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036

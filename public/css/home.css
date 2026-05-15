@@ -1,0 +1,39 @@
+/*ขนาดความกว้างจอ */
+.container-fluid {
+    width: 100%;
+    max-width: 1600px;
+    /* กำหนดความกว้างสูงสุด */
+    min-width: 0px;
+    /* ความกว้างต่ำสุด */
+
+}
+
+.search-container {
+    padding: 0.5rem 0; 
+}
+
+.search-container .card {
+    border-radius: 8px;
+}
+
+.search-input {
+    min-width: 220px;
+}
+
+.btn-custom {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-custom-clear {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.search-container label {
+    font-size: 16px;
+    font-weight: 500;
+    color: #420c61;
+    margin-bottom: 8px;
+}

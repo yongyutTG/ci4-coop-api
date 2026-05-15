@@ -1,0 +1,60 @@
+INFO - 2026-03-15 00:08:11 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+WARNING - 2026-03-15 00:14:25 --> {"message":"\u0e44\u0e21\u0e48\u0e1e\u0e1a\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e2a\u0e21\u0e32\u0e0a\u0e34\u0e01","memid":"038"}
+INFO - 2026-03-15 00:18:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-03-15 00:23:26 --> [search] ไม่พบข้อมูล: {"month":"03","year":"2026"}
+INFO - 2026-03-15 00:23:31 --> [search] ไม่พบข้อมูล: {"month":"01","year":"2026"}
+INFO - 2026-03-15 00:23:38 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2026-03-15 00:23:38 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2026-03-15 00:23:41 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 03, year: 2026, IP: ::1
+INFO - 2026-03-15 00:23:41 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2026-03-15 00:23:53 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2026-03-15 00:23:53 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2026-03-15 00:27:31 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2026-03-15 00:29:30 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2026-03-15 00:29:55 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2026-03-15 00:31:39 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2026-03-15 00:34:33 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2026-03-15 00:34:54 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2026-03-15 00:35:49 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2026-03-15 00:41:04 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2026-03-15 00:41:04 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2026-03-15 00:43:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-03-15 00:46:17 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2026-03-15 00:46:27 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2026-03-15 00:47:13 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2026-03-15 00:47:46 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+ERROR - 2026-03-15 01:08:09 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: A socket operation was attempted to an unreachable host.
+ SQLSTATE: 08001, code: 10065
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 10065 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Views\templates\header.php(7): CodeIgniter\Database\BaseConnection->query('SELECT CONVERT(...')
+#3 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\View\View.php(228): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Common.php(1178): CodeIgniter\View\View->render('templates/heade...', Array, true)
+#6 C:\xampp\htdocs\project-root\app\Controllers\pages.php(20): view('templates/heade...', Array)
+#7 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Pages->view('new_member')
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Pages))
+#9 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#11 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#12 {main}
+CRITICAL - 2026-03-15 01:08:09 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: A socket operation was attempted to an unreachable host.
+ SQLSTATE: 08001, code: 10065
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 10065
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Views\templates\header.php(7): CodeIgniter\Database\BaseConnection->query('SELECT CONVERT(varchar(19), GETDATE(), 120) AS [db_date]')
+ 3 SYSTEMPATH\View\View.php(228): include('C:\\xampp\\htdocs\\project-root\\app\\Views\\templates\\header.php')
+ 4 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('templates/header', [], true)
+ 6 APPPATH\Controllers\pages.php(20): view('templates/header', [...])
+ 7 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Pages->view('new_member')
+ 8 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Pages))
+ 9 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')

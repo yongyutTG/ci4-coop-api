@@ -1,0 +1,14 @@
+INFO - 2026-04-28 22:53:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-04-28 22:53:16 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2026-04-28 22:53:16 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2026-04-28 22:54:45 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2026-04-28 23:04:41 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2026-04-28 23:05:42 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2026-04-28 23:07:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-04-28 23:15:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-04-28 23:19:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-04-28 23:19:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-04-28 23:19:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-04-28 23:19:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-04-28 23:25:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-04-28 23:25:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

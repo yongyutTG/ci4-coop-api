@@ -1,0 +1,125 @@
+CRITICAL - 2025-07-03 20:19:18 --> CodeIgniter\HTTP\Exceptions\HTTPException: Request URI segment is out of range: "2"
+in SYSTEMPATH\HTTP\URI.php on line 562.
+ 1 SYSTEMPATH\HTTP\URI.php(562): CodeIgniter\HTTP\Exceptions\HTTPException::forURISegmentOutOfRange(2)
+ 2 APPPATH\Views\templates\navbar.php(34): CodeIgniter\HTTP\URI->getSegment(2)
+ 3 SYSTEMPATH\View\View.php(228): include('C:\\xampp\\htdocs\\project-root\\app\\Views\\templates\\navbar.php')
+ 4 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('templates/navbar', [], true)
+ 6 APPPATH\Controllers\Home.php(16): view('templates/navbar', [...])
+ 7 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-07-03 21:52:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-03 21:53:47 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-03 21:53:53 --> [search] ไม่พบข้อมูล: {"month":"06","year":"2025"}
+INFO - 2025-07-03 21:53:59 --> [search] Success: {"month":"05","year":"2025"}
+ERROR - 2025-07-03 22:45:26 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: A socket operation was attempted to an unreachable host.
+ SQLSTATE: 08001, code: 10065
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 10065 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\LoanCompareModel.php(53): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Models\LoanCompareModel.php(27): App\Models\LoanCompareModel->sumLoanGroup(1)
+#4 C:\xampp\htdocs\project-root\app\Controllers\LoanCompare.php(130): App\Models\LoanCompareModel->getLoanComparisonData()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\LoanCompare->ExportPdf()
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LoanCompare))
+#7 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#9 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#10 {main}
+CRITICAL - 2025-07-03 22:45:26 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: A socket operation was attempted to an unreachable host.
+ SQLSTATE: 08001, code: 10065
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 10065
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\LoanCompareModel.php(53): CodeIgniter\Database\BaseConnection->query('
+            SELECT SUM(l.lcont_amount_sal) AS total
+            FROM loan_tmp_contact l
+            JOIN loan_m_sub_name m ON l.l_type_code = m.l_type_code AND l.lsub_code = m.lsub_code
+            WHERE m.group_id = ? AND l.lcont_amount_sal > 0 AND l.lcont_status_cont <> \'P\'
+        ', [...])
+ 3 APPPATH\Models\LoanCompareModel.php(27): App\Models\LoanCompareModel->sumLoanGroup(1)
+ 4 APPPATH\Controllers\LoanCompare.php(130): App\Models\LoanCompareModel->getLoanComparisonData()
+ 5 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\LoanCompare->ExportPdf()
+ 6 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LoanCompare))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-07-03 22:45:48 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: A socket operation was attempted to an unreachable host.
+ SQLSTATE: 08001, code: 10065
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 10065 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\LoanCompareModel.php(53): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Models\LoanCompareModel.php(27): App\Models\LoanCompareModel->sumLoanGroup(1)
+#4 C:\xampp\htdocs\project-root\app\Controllers\LoanCompare.php(130): App\Models\LoanCompareModel->getLoanComparisonData()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\LoanCompare->ExportPdf()
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LoanCompare))
+#7 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#9 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#10 {main}
+CRITICAL - 2025-07-03 22:45:48 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: A socket operation was attempted to an unreachable host.
+ SQLSTATE: 08001, code: 10065
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 10065
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\LoanCompareModel.php(53): CodeIgniter\Database\BaseConnection->query('
+            SELECT SUM(l.lcont_amount_sal) AS total
+            FROM loan_tmp_contact l
+            JOIN loan_m_sub_name m ON l.l_type_code = m.l_type_code AND l.lsub_code = m.lsub_code
+            WHERE m.group_id = ? AND l.lcont_amount_sal > 0 AND l.lcont_status_cont <> \'P\'
+        ', [...])
+ 3 APPPATH\Models\LoanCompareModel.php(27): App\Models\LoanCompareModel->sumLoanGroup(1)
+ 4 APPPATH\Controllers\LoanCompare.php(130): App\Models\LoanCompareModel->getLoanComparisonData()
+ 5 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\LoanCompare->ExportPdf()
+ 6 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LoanCompare))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-07-03 22:46:21 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\LoanCompareModel.php(53): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Models\LoanCompareModel.php(27): App\Models\LoanCompareModel->sumLoanGroup(1)
+#4 C:\xampp\htdocs\project-root\app\Controllers\LoanCompare.php(130): App\Models\LoanCompareModel->getLoanComparisonData()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\LoanCompare->ExportPdf()
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LoanCompare))
+#7 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#9 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#10 {main}
+CRITICAL - 2025-07-03 22:46:21 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\LoanCompareModel.php(53): CodeIgniter\Database\BaseConnection->query('
+            SELECT SUM(l.lcont_amount_sal) AS total
+            FROM loan_tmp_contact l
+            JOIN loan_m_sub_name m ON l.l_type_code = m.l_type_code AND l.lsub_code = m.lsub_code
+            WHERE m.group_id = ? AND l.lcont_amount_sal > 0 AND l.lcont_status_cont <> \'P\'
+        ', [...])
+ 3 APPPATH\Models\LoanCompareModel.php(27): App\Models\LoanCompareModel->sumLoanGroup(1)
+ 4 APPPATH\Controllers\LoanCompare.php(130): App\Models\LoanCompareModel->getLoanComparisonData()
+ 5 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\LoanCompare->ExportPdf()
+ 6 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LoanCompare))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')

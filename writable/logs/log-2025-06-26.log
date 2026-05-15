@@ -1,0 +1,209 @@
+ERROR - 2025-06-26 17:45:05 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-06-26 17:45:05 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('
+            SELECT 
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                SUBSTRING(m.mem_date, 3, 2) as month,
+                SUBSTRING(m.mem_date, 5, 4) as year,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            AND SUBSTRING(m.mem_date, 3, 2) = ?
+            AND SUBSTRING(m.mem_date, 5, 4) = ?
+            ORDER BY m.mem_id ASC', [...])
+ 3 APPPATH\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-06-26 17:46:15 --> [search] No data found: {"month":"06","year":"2025"}
+INFO - 2025-06-26 17:46:17 --> [search] No data found: {"month":"06","year":"2025"}
+INFO - 2025-06-26 17:46:23 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 17:47:52 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 17:48:58 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 17:50:26 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 17:51:58 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 17:53:51 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 17:58:44 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 18:07:21 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 18:10:29 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 18:10:49 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 18:11:27 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 18:11:51 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 18:12:48 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 18:13:53 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 18:14:00 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 18:14:02 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 18:14:14 --> [search] No data found: {"month":"06","year":"2025"}
+INFO - 2025-06-26 18:14:20 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 18:16:05 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 18:17:42 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 18:18:54 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 18:19:51 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 18:22:00 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 18:23:11 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 18:25:31 --> [search] Success: {"month":"06","year":"2024"}
+INFO - 2025-06-26 18:26:32 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 18:28:12 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 18:32:30 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 18:37:27 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 18:54:13 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 18:54:47 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 18:57:20 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 19:00:47 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 19:01:35 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 19:01:39 --> [search] No data found: {"month":"06","year":"2025"}
+INFO - 2025-06-26 19:01:46 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 19:02:36 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 19:04:58 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 19:05:28 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 19:06:06 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 19:07:37 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 19:09:15 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 19:13:39 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 19:18:07 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 19:19:37 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 19:20:14 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 19:20:28 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 19:20:56 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 19:22:26 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 19:22:35 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 19:28:06 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 19:30:28 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 19:31:06 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 19:32:23 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 19:34:41 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2025-06-26 19:35:26 --> [search] No data found: {"month":"06","year":"2025"}
+INFO - 2025-06-26 19:35:32 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 19:36:35 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 19:44:12 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 19:45:54 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 19:49:15 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 19:50:15 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 19:51:13 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 19:59:13 --> [search] No data found: {"month":"06","year":"2025"}
+INFO - 2025-06-26 19:59:17 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 20:03:56 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 20:05:05 --> [search] No data found: {"month":"06","year":"2025"}
+INFO - 2025-06-26 20:05:09 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 20:06:59 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 20:08:39 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 20:10:12 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 20:10:55 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 20:12:13 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 20:15:42 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-26 20:23:01 --> [search] Success: {"month":"01","year":"2025"}
+ERROR - 2025-06-26 20:27:33 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: A socket operation was attempted to an unreachable host.
+ SQLSTATE: 08001, code: 10065
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 10065 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-06-26 20:27:33 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: A socket operation was attempted to an unreachable host.
+ SQLSTATE: 08001, code: 10065
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 10065
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('
+            SELECT 
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                SUBSTRING(m.mem_date, 3, 2) as month,
+                SUBSTRING(m.mem_date, 5, 4) as year,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            AND SUBSTRING(m.mem_date, 3, 2) = ?
+            AND SUBSTRING(m.mem_date, 5, 4) = ?
+            ORDER BY m.mem_id ASC', [...])
+ 3 APPPATH\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')

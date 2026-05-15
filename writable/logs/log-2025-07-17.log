@@ -1,0 +1,164 @@
+ERROR - 2025-07-17 19:55:43 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\new_member_model.php(58): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\Api\new_member_controller.php(37): App\Models\new_member_model->getMembersByMonthYear('07', '2025')
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Api\new_member_controller->search()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\new_member_controller))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-07-17 19:55:43 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\new_member_model.php(58): CodeIgniter\Database\BaseConnection->query('
+            SELECT 
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                SUBSTRING(m.mem_date, 3, 2) as month,
+                SUBSTRING(m.mem_date, 5, 4) as year,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            AND SUBSTRING(m.mem_date, 3, 2) = ?
+            AND SUBSTRING(m.mem_date, 5, 4) = ?
+            ORDER BY m.mem_id ASC', [...])
+ 3 APPPATH\Controllers\Api\new_member_controller.php(37): App\Models\new_member_model->getMembersByMonthYear('07', '2025')
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\new_member_controller->search()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\new_member_controller))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-07-17 19:55:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-17 19:56:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-17 19:56:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-17 19:56:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-17 19:58:54 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2025-07-17 19:59:29 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2025-07-17 20:00:04 --> [search] Success: {"month":"03","year":"2025"}
+INFO - 2025-07-17 20:02:51 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-07-17 20:06:40 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-07-17 20:07:40 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-07-17 20:08:02 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 20:10:13 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 20:13:41 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 20:14:15 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 20:14:26 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 20:16:26 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 20:18:01 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 20:26:41 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 20:28:28 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-17 20:28:32 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 20:30:59 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 20:31:04 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 20:31:14 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-07-17 20:31:25 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2025-07-17 20:31:34 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 20:32:29 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 20:35:38 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 20:37:01 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 20:39:14 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 20:40:51 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 20:45:23 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 20:45:48 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 20:50:19 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 20:50:48 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 20:51:29 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 20:55:05 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 20:56:52 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 20:57:21 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 21:05:09 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 21:05:45 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 21:07:33 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 21:08:53 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 21:09:46 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 21:11:16 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 21:12:00 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 21:13:30 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 21:16:31 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 21:22:28 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 21:27:23 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 21:38:56 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 21:38:59 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 21:39:12 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2025-07-17 21:39:22 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 21:41:05 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 21:43:01 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 21:45:31 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 21:46:09 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 21:47:18 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 21:50:47 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 21:51:06 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 21:55:16 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 21:55:46 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-07-17 21:55:52 --> [search] ไม่พบข้อมูล: {"month":"08","year":"2025"}
+INFO - 2025-07-17 21:56:02 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 22:03:29 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 22:04:05 --> [search] ไม่พบข้อมูล: {"month":"08","year":"2025"}
+INFO - 2025-07-17 22:04:13 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 22:14:58 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 22:16:40 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-17 22:16:46 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 22:18:25 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-17 22:18:29 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 22:18:32 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 22:18:55 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-17 22:18:59 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 22:20:11 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 22:21:07 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 22:33:34 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 22:35:35 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 22:36:20 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 22:49:17 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 22:51:05 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 22:52:37 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 22:53:52 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 22:54:46 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 22:59:20 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 23:04:50 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 23:07:34 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 23:15:59 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 23:20:30 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2025-07-17 23:22:10 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 23:22:38 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 23:25:38 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 23:44:15 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 23:46:23 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 23:48:34 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 23:53:28 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-17 23:53:44 --> [search] Success: {"month":"02","year":"2025"}

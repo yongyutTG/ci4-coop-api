@@ -1,0 +1,14 @@
+INFO - 2025-12-19 16:38:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-12-19 16:38:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-12-19 16:38:28 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-12-19 16:38:28 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-12-19 18:11:20 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-12-19 18:11:20 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-12-19 18:11:25 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 01, year: 2025, IP: ::1
+INFO - 2025-12-19 18:11:25 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-12-19 18:11:41 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 15, month: 01, year: 2025, IP: ::1
+INFO - 2025-12-19 18:11:41 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-12-19 18:12:11 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 12, year: 2025, IP: ::1
+INFO - 2025-12-19 18:12:11 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-12-19 18:12:22 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 200, month: 12, year: 2025, IP: ::1
+INFO - 2025-12-19 18:12:22 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful

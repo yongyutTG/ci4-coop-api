@@ -1,0 +1,931 @@
+CRITICAL - 2025-06-25 02:35:33 --> CodeIgniter\HTTP\Exceptions\HTTPException: Request URI segment is out of range: "2"
+in SYSTEMPATH\HTTP\URI.php on line 562.
+ 1 SYSTEMPATH\HTTP\URI.php(562): CodeIgniter\HTTP\Exceptions\HTTPException::forURISegmentOutOfRange(2)
+ 2 APPPATH\Views\templates\navbar.php(34): CodeIgniter\HTTP\URI->getSegment(2)
+ 3 SYSTEMPATH\View\View.php(228): include('C:\\xampp\\htdocs\\project-root\\app\\Views\\templates\\navbar.php')
+ 4 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('templates/navbar', [], true)
+ 6 APPPATH\Controllers\Home.php(16): view('templates/navbar', [...])
+ 7 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-06-25 02:36:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-06-25 02:37:24 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2025-06-25 02:38:44 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2025-06-25 03:10:25 -->  ดึงข้อมูลรายงานสมาชิกสมัครใหม่ เดือน: 05, ปี: 2025
+INFO - 2025-06-25 03:18:01 -->  ดึงข้อมูลรายงานสมาชิกสมัครใหม่ เดือน: 05, ปี: 2025
+INFO - 2025-06-25 03:40:18 -->  ดึงข้อมูลรายงานสมาชิกสมัครใหม่ เดือน: 01, ปี: 2025
+INFO - 2025-06-25 03:44:43 --> [search] Request params: {"month":"02","year":"2025"}
+INFO - 2025-06-25 03:44:43 -->  ดึงข้อมูลรายงานสมาชิกสมัครใหม่ เดือน: 02, ปี: 2025
+ERROR - 2025-06-25 14:02:45 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-06-25 14:02:45 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('
+            SELECT 
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                SUBSTRING(m.mem_date, 3, 2) as month,
+                SUBSTRING(m.mem_date, 5, 4) as year,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            AND SUBSTRING(m.mem_date, 3, 2) = ?
+            AND SUBSTRING(m.mem_date, 5, 4) = ?
+            ORDER BY m.mem_id ASC', [...])
+ 3 APPPATH\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-06-25 14:06:14 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-06-25 14:06:14 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('
+            SELECT 
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                SUBSTRING(m.mem_date, 3, 2) as month,
+                SUBSTRING(m.mem_date, 5, 4) as year,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            AND SUBSTRING(m.mem_date, 3, 2) = ?
+            AND SUBSTRING(m.mem_date, 5, 4) = ?
+            ORDER BY m.mem_id ASC', [...])
+ 3 APPPATH\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-06-25 14:11:39 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-06-25 14:11:39 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('
+            SELECT 
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                SUBSTRING(m.mem_date, 3, 2) as month,
+                SUBSTRING(m.mem_date, 5, 4) as year,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            AND SUBSTRING(m.mem_date, 3, 2) = ?
+            AND SUBSTRING(m.mem_date, 5, 4) = ?
+            ORDER BY m.mem_id ASC', [...])
+ 3 APPPATH\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-06-25 14:13:24 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-06-25 14:13:24 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('
+            SELECT 
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                SUBSTRING(m.mem_date, 3, 2) as month,
+                SUBSTRING(m.mem_date, 5, 4) as year,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            AND SUBSTRING(m.mem_date, 3, 2) = ?
+            AND SUBSTRING(m.mem_date, 5, 4) = ?
+            ORDER BY m.mem_id ASC', [...])
+ 3 APPPATH\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-06-25 14:16:23 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-06-25 14:16:23 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('
+            SELECT 
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                SUBSTRING(m.mem_date, 3, 2) as month,
+                SUBSTRING(m.mem_date, 5, 4) as year,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            AND SUBSTRING(m.mem_date, 3, 2) = ?
+            AND SUBSTRING(m.mem_date, 5, 4) = ?
+            ORDER BY m.mem_id ASC', [...])
+ 3 APPPATH\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-06-25 14:19:02 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-06-25 14:19:02 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('
+            SELECT 
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                SUBSTRING(m.mem_date, 3, 2) as month,
+                SUBSTRING(m.mem_date, 5, 4) as year,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            AND SUBSTRING(m.mem_date, 3, 2) = ?
+            AND SUBSTRING(m.mem_date, 5, 4) = ?
+            ORDER BY m.mem_id ASC', [...])
+ 3 APPPATH\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-06-25 14:21:41 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-06-25 14:21:41 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('
+            SELECT 
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                SUBSTRING(m.mem_date, 3, 2) as month,
+                SUBSTRING(m.mem_date, 5, 4) as year,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            AND SUBSTRING(m.mem_date, 3, 2) = ?
+            AND SUBSTRING(m.mem_date, 5, 4) = ?
+            ORDER BY m.mem_id ASC', [...])
+ 3 APPPATH\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-06-25 14:22:41 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-06-25 14:22:41 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('
+            SELECT 
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                SUBSTRING(m.mem_date, 3, 2) as month,
+                SUBSTRING(m.mem_date, 5, 4) as year,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            AND SUBSTRING(m.mem_date, 3, 2) = ?
+            AND SUBSTRING(m.mem_date, 5, 4) = ?
+            ORDER BY m.mem_id ASC', [...])
+ 3 APPPATH\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-06-25 14:24:13 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-06-25 14:24:13 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('
+            SELECT 
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                SUBSTRING(m.mem_date, 3, 2) as month,
+                SUBSTRING(m.mem_date, 5, 4) as year,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            AND SUBSTRING(m.mem_date, 3, 2) = ?
+            AND SUBSTRING(m.mem_date, 5, 4) = ?
+            ORDER BY m.mem_id ASC', [...])
+ 3 APPPATH\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-06-25 14:25:43 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\MemberSavingLoanModel.php(72): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\Api\MemberSavingLoanController.php(62): App\Models\MemberSavingLoanModel->GetMemberByMember('038036')
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Api\MemberSavingLoanController->MemberDetail('038036')
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberSavingLoanController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-06-25 14:25:43 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\MemberSavingLoanModel.php(72): CodeIgniter\Database\BaseConnection->query('
+            SELECT 
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            AND m.mem_id = :mem_id:
+        ', [...])
+ 3 APPPATH\Controllers\Api\MemberSavingLoanController.php(62): App\Models\MemberSavingLoanModel->GetMemberByMember('038036')
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\MemberSavingLoanController->MemberDetail('038036')
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberSavingLoanController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-06-25 14:25:58 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\MemberSavingLoanModel.php(72): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\Api\MemberSavingLoanController.php(62): App\Models\MemberSavingLoanModel->GetMemberByMember('038036')
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Api\MemberSavingLoanController->MemberDetail('038036')
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberSavingLoanController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-06-25 14:25:58 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\MemberSavingLoanModel.php(72): CodeIgniter\Database\BaseConnection->query('
+            SELECT 
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            AND m.mem_id = :mem_id:
+        ', [...])
+ 3 APPPATH\Controllers\Api\MemberSavingLoanController.php(62): App\Models\MemberSavingLoanModel->GetMemberByMember('038036')
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\MemberSavingLoanController->MemberDetail('038036')
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberSavingLoanController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-06-25 14:26:17 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-06-25 14:26:17 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('
+            SELECT 
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                SUBSTRING(m.mem_date, 3, 2) as month,
+                SUBSTRING(m.mem_date, 5, 4) as year,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            AND SUBSTRING(m.mem_date, 3, 2) = ?
+            AND SUBSTRING(m.mem_date, 5, 4) = ?
+            ORDER BY m.mem_id ASC', [...])
+ 3 APPPATH\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-06-25 14:27:25 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-06-25 14:27:25 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('
+            SELECT 
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                SUBSTRING(m.mem_date, 3, 2) as month,
+                SUBSTRING(m.mem_date, 5, 4) as year,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            AND SUBSTRING(m.mem_date, 3, 2) = ?
+            AND SUBSTRING(m.mem_date, 5, 4) = ?
+            ORDER BY m.mem_id ASC', [...])
+ 3 APPPATH\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-06-25 14:29:46 --> [search] Success: {"month":"05","year":"2025"}
+INFO - 2025-06-25 14:35:21 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 14:36:18 --> [search] No data found: {"month":"06","year":"2025"}
+INFO - 2025-06-25 14:36:27 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 14:40:54 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 14:45:47 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 14:47:14 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-06-25 14:49:00 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 14:49:45 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 14:50:32 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 14:51:16 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 14:52:23 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 14:53:14 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 14:54:01 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:09:19 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:11:04 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:15:40 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:17:51 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:19:26 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:23:25 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:24:06 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:24:58 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:25:49 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:27:09 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:28:28 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:28:42 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:29:29 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:30:39 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:32:45 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:36:02 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:37:31 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:37:58 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:39:18 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:40:06 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:41:15 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:43:26 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:44:34 --> [search] No data found: {"month":"06","year":"2025"}
+INFO - 2025-06-25 15:44:40 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:45:52 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:46:43 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:49:36 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:50:38 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:51:24 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:52:26 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:54:01 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:54:39 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:55:29 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:56:00 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 15:57:35 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 16:00:59 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 16:03:00 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 16:04:12 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 16:05:35 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 16:07:00 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 16:07:55 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 16:09:16 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 16:10:02 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-25 16:10:40 --> [search] Success: {"month":"01","year":"2025"}

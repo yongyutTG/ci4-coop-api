@@ -1,0 +1,465 @@
+ERROR - 2025-07-23 19:42:29 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\all_member\allmemberModel.php(66): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\all_member\allmemberController.php(25): App\Models\all_member\allmemberModel->getAllMembers(50, 0, NULL, NULL)
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\all_member\allmemberController->index()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\allmemberController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-07-23 19:42:29 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\all_member\allmemberModel.php(66): CodeIgniter\Database\BaseConnection->query('
+            SELECT *
+            FROM (
+                SELECT 
+                    ROW_NUMBER() OVER (ORDER BY m.mem_id ASC) AS RowNum,
+                    m.mem_id,
+                    m.empid,
+                    p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                    m.shortname,
+                    m.tried_flg,
+                    m.id_card,
+                    m.country_code,
+                    mt.memtype,
+                    m.section_id,
+                    m.subsection_id,
+                    s.status_name,
+                    m.mem_date,
+                    SUBSTRING(m.mem_date, 3, 2) as month,
+                    SUBSTRING(m.mem_date, 5, 4) as year,
+                    m.kasean_date,
+                    m.tried_date,
+                    m.dmyretire,
+                    v.shr_sum_bth,
+                    v.shr_sum_bth / 10 AS shr_amount,
+                    m.address,
+                    m.tumbol,
+                    d.district_name,
+                    pr.province_name,
+                    m.zip_code,
+                    m.pager
+                FROM mem_h_member m
+                JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+                JOIN mem_m_province pr ON m.province_id = pr.province_id
+                JOIN mem_m_district d ON m.district_id = d.district_id 
+                    AND d.province_id = pr.province_id
+                JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+                JOIN mem_m_status s ON m.status_id = s.status_id
+                JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+                WHERE v.shr_sum_bth > 0
+                AND SUBSTRING(m.mem_date, 3, 2) <= ?
+                AND SUBSTRING(m.mem_date, 5, 4) <= ?
+            ) AS RowConstrainedResult
+            WHERE RowNum > 0 AND RowNum <= (0 + 50)
+            ORDER BY RowNum
+        ', [...])
+ 3 APPPATH\Controllers\all_member\allmemberController.php(25): App\Models\all_member\allmemberModel->getAllMembers(50, 0, null, null)
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\all_member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-07-23 19:45:39 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-23 19:45:44 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-23 19:45:48 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-23 19:47:11 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-23 19:47:15 --> [search] Success: {"month":"05","year":"2025"}
+INFO - 2025-07-23 19:48:21 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-23 19:48:23 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-23 19:48:25 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-23 19:48:28 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-23 19:48:34 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-23 19:48:38 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-23 19:48:40 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-23 19:48:41 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-23 19:48:43 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-23 19:48:46 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-23 19:48:50 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-23 19:48:54 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-23 19:48:57 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-23 19:49:00 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+CRITICAL - 2025-07-23 21:19:15 --> ParseError: syntax error, unexpected end of file, expecting elseif (T_ELSEIF) or else (T_ELSE) or endif (T_ENDIF)
+in APPPATH\Views\pages\all_member\index.php on line 266.
+ 1 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/all_member/index', [], true)
+ 3 APPPATH\Controllers\all_member\allmemberController.php(36): view('pages/all_member/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\all_member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-07-23 21:39:19 --> [AllMember::index] Request - page: 1, month: 03, year: 2025, IP: ::1
+INFO - 2025-07-23 21:39:20 --> [AllMember::index] Response - total: 4950, count_this_page: 50
+INFO - 2025-07-23 21:39:20 --> [AllMember::index] View member list successful
+INFO - 2025-07-23 21:41:29 --> [AllMember::index] Request - page: 2, month: 03, year: 2025, IP: ::1
+INFO - 2025-07-23 21:41:31 --> [AllMember::index] Response - total: 4950, count_this_page: 50
+INFO - 2025-07-23 21:41:31 --> [AllMember::index] View member list successful
+INFO - 2025-07-23 21:55:58 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-23 21:55:58 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-23 21:55:58 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-23 21:56:01 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-23 21:56:01 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-23 21:56:01 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-23 22:11:49 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-23 22:11:49 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-23 22:11:49 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-23 22:12:36 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-23 22:12:36 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-23 22:12:36 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-23 22:16:59 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-23 22:16:59 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-23 22:16:59 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-23 22:17:44 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-23 22:17:44 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-23 22:17:44 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+ERROR - 2025-07-23 22:17:44 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Error: Array to string conversion
+CRITICAL - 2025-07-23 22:17:45 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "errors/html/error_500.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('errors/html/error_500.php')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('errors/html/error_500', [], true)
+ 3 APPPATH\Controllers\all_member\allmemberController.php(47): view('errors/html/error_500', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\all_member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-07-23 22:19:20 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-23 22:19:20 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-23 22:19:20 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-23 22:20:02 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-23 22:20:02 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-23 22:20:02 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+ERROR - 2025-07-23 22:20:02 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Error: Undefined variable: data
+CRITICAL - 2025-07-23 22:20:02 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "errors/html/error_500.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('errors/html/error_500.php')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('errors/html/error_500', [], true)
+ 3 APPPATH\Controllers\all_member\allmemberController.php(47): view('errors/html/error_500', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\all_member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-07-23 22:20:53 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-23 22:20:53 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-23 22:20:53 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-23 22:21:16 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 233, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-23 22:21:16 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 29
+INFO - 2025-07-23 22:21:16 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-23 22:22:37 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-23 22:22:42 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-07-23 22:23:08 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-23 22:23:08 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-23 22:23:08 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-23 22:23:13 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-23 22:23:13 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-23 22:23:13 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-23 22:23:20 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 2, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-23 22:23:20 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-23 22:23:20 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-23 22:25:46 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 2, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-23 22:25:46 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-23 22:25:46 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-23 22:25:57 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-23 22:25:57 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-23 22:25:57 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-23 22:26:03 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-23 22:26:03 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-23 22:26:03 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-23 22:28:09 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-23 22:28:09 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-23 22:28:09 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-23 22:28:28 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-23 22:28:28 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-23 22:28:28 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-23 22:28:38 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-23 22:28:38 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-23 22:28:38 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-23 22:28:46 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-23 22:28:46 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-23 22:28:46 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+CRITICAL - 2025-07-23 22:35:04 --> ErrorException: Undefined index: captcha
+in APPPATH\Views\pages\signin\index.php on line 79.
+ 1 APPPATH\Views\pages\signin\index.php(79): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined index: captcha', 'C:\\xampp\\htdocs\\project-root\\app\\Views\\pages\\signin\\index.php', 79, [...])
+ 2 SYSTEMPATH\View\View.php(228): include('C:\\xampp\\htdocs\\project-root\\app\\Views\\pages\\signin\\index.php')
+ 3 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/signin/index', [], true)
+ 5 APPPATH\Controllers\Signin.php(15): view('pages/signin/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Signin->index()
+ 7 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Signin))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-23 22:36:21 --> ErrorException: ini_set(): A session is active. You cannot change the session module's ini settings at this time
+in SYSTEMPATH\Session\Handlers\FileHandler.php on line 72.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'ini_set(): A session is active. You cannot change the session module\'s ini settings at this time', 'C:\\xampp\\htdocs\\project-root\\vendor\\codeigniter4\\framework\\system\\Session\\Handlers\\FileHandler.php', 72, [...])
+ 2 SYSTEMPATH\Session\Handlers\FileHandler.php(72): ini_set('session.save_path', 'C:\\xampp\\htdocs\\project-root\\writable\\session')
+ 3 SYSTEMPATH\Config\Services.php(686): CodeIgniter\Session\Handlers\FileHandler->__construct(Object(Config\Session), '::1')
+ 4 SYSTEMPATH\Config\BaseService.php(258): CodeIgniter\Config\Services::session(Object(Config\Session), false)
+ 5 SYSTEMPATH\Config\BaseService.php(199): CodeIgniter\Config\BaseService::__callStatic('session', [...])
+ 6 SYSTEMPATH\Config\Services.php(664): CodeIgniter\Config\BaseService::getSharedInstance('session', null)
+ 7 SYSTEMPATH\Config\BaseService.php(258): CodeIgniter\Config\Services::session()
+ 8 SYSTEMPATH\Common.php(982): CodeIgniter\Config\BaseService::__callStatic('session', [])
+ 9 SYSTEMPATH\CodeIgniter.php(1070): session()
+10 SYSTEMPATH\CodeIgniter.php(550): CodeIgniter\CodeIgniter->storePreviousURL(Object(CodeIgniter\HTTP\SiteURI))
+11 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-07-23 22:36:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 22:46:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 22:46:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 22:46:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 22:46:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 22:46:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 22:47:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 22:47:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 22:47:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 22:47:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 22:47:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 22:47:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 22:47:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 22:47:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-07-23 22:49:32 --> CodeIgniter\HTTP\Exceptions\HTTPException: Request URI segment is out of range: "2"
+in SYSTEMPATH\HTTP\URI.php on line 562.
+ 1 SYSTEMPATH\HTTP\URI.php(562): CodeIgniter\HTTP\Exceptions\HTTPException::forURISegmentOutOfRange(2)
+ 2 APPPATH\Views\templates\navbar.php(34): CodeIgniter\HTTP\URI->getSegment(2)
+ 3 SYSTEMPATH\View\View.php(228): include('C:\\xampp\\htdocs\\project-root\\app\\Views\\templates\\navbar.php')
+ 4 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('templates/navbar', [], true)
+ 6 APPPATH\Controllers\Home.php(19): view('templates/navbar', [...])
+ 7 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2025-07-23 22:49:37 --> CodeIgniter\HTTP\Exceptions\HTTPException: Request URI segment is out of range: "2"
+in SYSTEMPATH\HTTP\URI.php on line 562.
+ 1 SYSTEMPATH\HTTP\URI.php(562): CodeIgniter\HTTP\Exceptions\HTTPException::forURISegmentOutOfRange(2)
+ 2 APPPATH\Views\templates\navbar.php(34): CodeIgniter\HTTP\URI->getSegment(2)
+ 3 SYSTEMPATH\View\View.php(228): include('C:\\xampp\\htdocs\\project-root\\app\\Views\\templates\\navbar.php')
+ 4 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('templates/navbar', [], true)
+ 6 APPPATH\Controllers\Home.php(19): view('templates/navbar', [...])
+ 7 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+INFO - 2025-07-23 22:49:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 22:51:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 22:51:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 22:51:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 22:51:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-07-23 22:57:19 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\all_member\allmemberModel.php(66): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\all_member\allmemberController.php(23): App\Models\all_member\allmemberModel->getAllMembers(50, 0, NULL, NULL)
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\all_member\allmemberController->index()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\allmemberController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+ERROR - 2025-07-23 22:57:19 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Error: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+CRITICAL - 2025-07-23 22:57:19 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "errors/html/error_500.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('errors/html/error_500.php')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('errors/html/error_500', [], true)
+ 3 APPPATH\Controllers\all_member\allmemberController.php(47): view('errors/html/error_500', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\all_member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-07-23 22:58:13 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\LoanCompareModel.php(53): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Models\LoanCompareModel.php(27): App\Models\LoanCompareModel->sumLoanGroup(1)
+#4 C:\xampp\htdocs\project-root\app\Controllers\LoanCompare.php(21): App\Models\LoanCompareModel->getLoanComparisonData()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\LoanCompare->index()
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LoanCompare))
+#7 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#9 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#10 {main}
+CRITICAL - 2025-07-23 22:58:13 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\LoanCompareModel.php(53): CodeIgniter\Database\BaseConnection->query('
+            SELECT SUM(l.lcont_amount_sal) AS total
+            FROM loan_tmp_contact l
+            JOIN loan_m_sub_name m ON l.l_type_code = m.l_type_code AND l.lsub_code = m.lsub_code
+            WHERE m.group_id = ? AND l.lcont_amount_sal > 0 AND l.lcont_status_cont <> \'P\'
+        ', [...])
+ 3 APPPATH\Models\LoanCompareModel.php(27): App\Models\LoanCompareModel->sumLoanGroup(1)
+ 4 APPPATH\Controllers\LoanCompare.php(21): App\Models\LoanCompareModel->getLoanComparisonData()
+ 5 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\LoanCompare->index()
+ 6 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LoanCompare))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-07-23 23:04:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:04:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:04:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:04:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:05:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:05:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:05:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:05:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:06:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-07-23 23:06:16 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "login_view.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('login_view.php')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('login_view', [], true)
+ 3 APPPATH\Controllers\LoginController.php(21): view('login_view', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\LoginController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LoginController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-07-23 23:08:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:08:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:08:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-07-23 23:09:41 --> TypeError: Argument 3 passed to CodeIgniter\Router\RouteCollection::get() must be of the type array or null, object given, called in C:\xampp\htdocs\project-root\app\Config\Routes.php on line 9
+in SYSTEMPATH\Router\RouteCollection.php on line 1018.
+ 1 APPPATH\Config\Routes.php(9): CodeIgniter\Router\RouteCollection->get('/', 'Home::index', Object(Closure))
+ 2 SYSTEMPATH\Router\RouteCollection.php(345): require('C:\\xampp\\htdocs\\project-root\\app\\Config\\Routes.php')
+ 3 SYSTEMPATH\CodeIgniter.php(811): CodeIgniter\Router\RouteCollection->loadRoutes()
+ 4 SYSTEMPATH\CodeIgniter.php(450): CodeIgniter\CodeIgniter->tryToRouteIt(null)
+ 5 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-23 23:09:46 --> TypeError: Argument 3 passed to CodeIgniter\Router\RouteCollection::get() must be of the type array or null, object given, called in C:\xampp\htdocs\project-root\app\Config\Routes.php on line 9
+in SYSTEMPATH\Router\RouteCollection.php on line 1018.
+ 1 APPPATH\Config\Routes.php(9): CodeIgniter\Router\RouteCollection->get('/', 'Home::index', Object(Closure))
+ 2 SYSTEMPATH\Router\RouteCollection.php(345): require('C:\\xampp\\htdocs\\project-root\\app\\Config\\Routes.php')
+ 3 SYSTEMPATH\CodeIgniter.php(811): CodeIgniter\Router\RouteCollection->loadRoutes()
+ 4 SYSTEMPATH\CodeIgniter.php(450): CodeIgniter\CodeIgniter->tryToRouteIt(null)
+ 5 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-23 23:09:48 --> TypeError: Argument 3 passed to CodeIgniter\Router\RouteCollection::get() must be of the type array or null, object given, called in C:\xampp\htdocs\project-root\app\Config\Routes.php on line 9
+in SYSTEMPATH\Router\RouteCollection.php on line 1018.
+ 1 APPPATH\Config\Routes.php(9): CodeIgniter\Router\RouteCollection->get('/', 'Home::index', Object(Closure))
+ 2 SYSTEMPATH\Router\RouteCollection.php(345): require('C:\\xampp\\htdocs\\project-root\\app\\Config\\Routes.php')
+ 3 SYSTEMPATH\CodeIgniter.php(811): CodeIgniter\Router\RouteCollection->loadRoutes()
+ 4 SYSTEMPATH\CodeIgniter.php(450): CodeIgniter\CodeIgniter->tryToRouteIt(null)
+ 5 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-07-23 23:10:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:10:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:10:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:10:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:10:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:10:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:10:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:10:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:10:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:10:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:11:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-07-23 23:11:53 --> TypeError: Argument 3 passed to CodeIgniter\Router\RouteCollection::get() must be of the type array or null, object given, called in C:\xampp\htdocs\project-root\app\Config\Routes.php on line 9
+in SYSTEMPATH\Router\RouteCollection.php on line 1018.
+ 1 APPPATH\Config\Routes.php(9): CodeIgniter\Router\RouteCollection->get('/', 'Home::index', Object(Closure))
+ 2 SYSTEMPATH\Router\RouteCollection.php(345): require('C:\\xampp\\htdocs\\project-root\\app\\Config\\Routes.php')
+ 3 SYSTEMPATH\CodeIgniter.php(811): CodeIgniter\Router\RouteCollection->loadRoutes()
+ 4 SYSTEMPATH\CodeIgniter.php(450): CodeIgniter\CodeIgniter->tryToRouteIt(null)
+ 5 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-23 23:13:17 --> CodeIgniter\HTTP\Exceptions\HTTPException: Request URI segment is out of range: "2"
+in SYSTEMPATH\HTTP\URI.php on line 562.
+ 1 SYSTEMPATH\HTTP\URI.php(562): CodeIgniter\HTTP\Exceptions\HTTPException::forURISegmentOutOfRange(2)
+ 2 APPPATH\Views\templates\navbar.php(34): CodeIgniter\HTTP\URI->getSegment(2)
+ 3 SYSTEMPATH\View\View.php(228): include('C:\\xampp\\htdocs\\project-root\\app\\Views\\templates\\navbar.php')
+ 4 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('templates/navbar', [], true)
+ 6 APPPATH\Controllers\Home.php(19): view('templates/navbar', [...])
+ 7 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-07-23 23:15:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:15:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:21:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:21:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:21:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:21:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:21:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:21:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:21:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:22:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:22:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-07-23 23:22:39 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\all_member\allmemberModel.php(66): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\all_member\allmemberController.php(23): App\Models\all_member\allmemberModel->getAllMembers(50, 0, NULL, NULL)
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\all_member\allmemberController->index()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\allmemberController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+ERROR - 2025-07-23 23:22:39 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Error: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+CRITICAL - 2025-07-23 23:22:39 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "errors/html/error_500.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('errors/html/error_500.php')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('errors/html/error_500', [], true)
+ 3 APPPATH\Controllers\all_member\allmemberController.php(47): view('errors/html/error_500', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\all_member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-07-23 23:22:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:22:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:23:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:23:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:24:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:24:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:24:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:25:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:26:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:26:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:26:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:26:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:26:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-23 23:26:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

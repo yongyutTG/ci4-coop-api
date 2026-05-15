@@ -1,0 +1,111 @@
+ERROR - 2025-06-30 09:05:15 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\member\allmemberModel.php(61): CodeIgniter\Database\BaseConnection->query('\r\n            S...')
+#3 C:\xampp\htdocs\project-root\app\Controllers\member\allmemberController.php(22): App\Models\member\allmemberModel->getAllMembers(100, 0)
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-06-30 09:05:15 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\member\allmemberModel.php(61): CodeIgniter\Database\BaseConnection->query('
+            SELECT *
+            FROM (
+                SELECT 
+                    ROW_NUMBER() OVER (ORDER BY m.mem_id ASC) AS RowNum,
+                    m.mem_id,
+                    m.empid,
+                    p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                    m.shortname,
+                    m.tried_flg,
+                    m.id_card,
+                    m.country_code,
+                    mt.memtype,
+                    m.section_id,
+                    m.subsection_id,
+                    s.status_name,
+                    m.mem_date,
+                    m.kasean_date,
+                    m.tried_date,
+                    m.dmyretire,
+                    v.shr_sum_bth,
+                    v.shr_sum_bth / 10 AS shr_amount,
+                    m.address,
+                    m.tumbol,
+                    d.district_name,
+                    pr.province_name,
+                    m.zip_code,
+                    m.pager
+                FROM mem_h_member m
+                JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+                JOIN mem_m_province pr ON m.province_id = pr.province_id
+                JOIN mem_m_district d ON m.district_id = d.district_id 
+                    AND d.province_id = pr.province_id
+                JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+                JOIN mem_m_status s ON m.status_id = s.status_id
+                JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+                WHERE v.shr_sum_bth > 0
+            ) AS RowConstrainedResult
+            WHERE RowNum > 0 AND RowNum <= (0 + 100)
+            ORDER BY RowNum
+        ')
+ 3 APPPATH\Controllers\member\allmemberController.php(22): App\Models\member\allmemberModel->getAllMembers(100, 0)
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-06-30 09:32:25 --> [search] No data found: {"month":"06","year":"2025"}
+INFO - 2025-06-30 09:32:30 --> [search] Success: {"month":"05","year":"2025"}
+INFO - 2025-06-30 09:37:05 --> [search] No data found: {"month":"06","year":"2025"}
+INFO - 2025-06-30 09:38:41 --> [search] Success: {"month":"05","year":"2025"}
+INFO - 2025-06-30 09:47:54 --> [search] No data found: {"month":"07","year":"2025"}
+CRITICAL - 2025-06-30 10:36:48 --> CodeIgniter\HTTP\Exceptions\HTTPException: Request URI segment is out of range: "2"
+in SYSTEMPATH\HTTP\URI.php on line 562.
+ 1 SYSTEMPATH\HTTP\URI.php(562): CodeIgniter\HTTP\Exceptions\HTTPException::forURISegmentOutOfRange(2)
+ 2 APPPATH\Views\templates\navbar.php(34): CodeIgniter\HTTP\URI->getSegment(2)
+ 3 SYSTEMPATH\View\View.php(228): include('C:\\xampp\\htdocs\\project-root\\app\\Views\\templates\\navbar.php')
+ 4 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('templates/navbar', [], true)
+ 6 APPPATH\Controllers\Home.php(16): view('templates/navbar', [...])
+ 7 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-06-30 10:44:06 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-30 10:44:08 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-30 10:44:09 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-06-30 10:44:28 --> [search] Success: {"month":"02","year":"2025"}
+CRITICAL - 2025-06-30 16:20:17 --> ParseError: syntax error, unexpected '<', expecting end of file
+in APPPATH\Views\pages\LoanCompare_risk_view\index.php on line 2.
+ 1 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/LoanCompare_risk_view/index', [], true)
+ 3 APPPATH\Controllers\LoanCompare.php(29): view('pages/LoanCompare_risk_view/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\LoanCompare->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LoanCompare))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-30 16:35:53 --> ErrorException: Undefined index: date_thai
+in APPPATH\Controllers\LoanCompare.php on line 142.
+ 1 APPPATH\Controllers\LoanCompare.php(142): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined index: date_thai', 'C:\\xampp\\htdocs\\project-root\\app\\Controllers\\LoanCompare.php', 142, [...])
+ 2 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\LoanCompare->ExportPdf()
+ 3 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LoanCompare))
+ 4 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-06-30 17:36:12 --> [search] No data found: {"month":"06","year":"2025"}
+INFO - 2025-06-30 17:36:22 --> [search] Success: {"month":"05","year":"2025"}

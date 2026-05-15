@@ -1,0 +1,119 @@
+
+
+body {
+    font-family: 'Kanit', sans-serif;
+    background-color: #f8f9fa;
+    font-size: 14px;
+    /* font-weight: bold; */
+    padding-top: 140px;
+}
+
+
+/* Navbar */
+.bg-color-navbar {
+    background-color: #3d216b;
+    top: 60px;
+}
+
+.navbar-nav .nav-link:hover {
+    background-color: #fffeff;
+    color: rgb(67, 5, 115) !important;
+    border-radius: 5px;
+}
+.navbar .nav-link.active {
+    background-color: #fffeff;   /* สีพื้นหลังที่ต้องการ */
+    color: #660cab !important;      /* สีข้อความ */
+    /* font-weight: bold; */
+    border-radius: 5px;
+}
+.dropdown-menu .dropdown-item {
+    font-size: 14px;
+    background-color: #fffeff;
+}
+
+@media (min-width: 992px) {
+    .nav-item.dropdown:hover .dropdown-menu {
+        display: block;
+        margin-top: 0;
+    }
+}
+
+
+/* logo */
+.coop-title {
+    font-size: 18px;
+    color: #3d216b;
+    font-weight: bold;
+}
+.coop-subtitle {
+    font-size: 10px;
+    color: #3d216b;
+    font-style: normal;
+}
+
+
+.nav-tabs .nav-link {
+    font-size: 14px; /* ปรับขนาดตัวอักษร */
+    font-weight: bold; /* ทำให้ตัวอักษรหนาขึ้น */
+}
+
+
+.navbar .navbar-toggle {
+    border-color: #fff;
+}
+
+.navbar .navbar-toggle .icon-bar {
+    background: #fff;
+}
+
+.navbar .navbar-toggle:focus,
+.navbar .navbar-toggle:hover {
+    background: transparent;
+}
+
+
+
+.navbar .divider {
+    background-color: #e9ecef !important;
+}
+
+@media (min-width: 1200px) {
+    .form-inline .input-group {
+        width: 350px;
+        margin-left: 30px;
+    }
+}
+
+@media (max-width: 1199px) {
+    .navbar .navbar-nav>a>i {
+        display: inline-block;
+        text-align: left;
+        min-width: 30px;
+        position: relative;
+        top: 4px;
+    }
+    .navbar .navbar-collapse {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+    }
+    .navbar .navbar-form {
+        border: none;
+        display: block;
+        margin: 10px 0;
+        padding: 0;
+    }
+    .navbar .navbar-nav {
+        margin: 8px 0;
+    }
+    .navbar .navbar-toggle {
+        margin-right: 0;
+    }
+    .input-group {
+        width: 100%;
+    }
+    
+    .icon-large {
+        font-size: 10px; /* ปรับขนาดไอคอน */
+    }  
+}

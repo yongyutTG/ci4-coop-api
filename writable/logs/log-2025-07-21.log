@@ -1,0 +1,235 @@
+CRITICAL - 2025-07-21 20:47:01 --> ErrorException: Undefined variable: amount1
+in APPPATH\Views\pages\LoanCompare_risk_view\index.php on line 99.
+ 1 APPPATH\Views\pages\LoanCompare_risk_view\index.php(99): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined variable: amount1', 'C:\\xampp\\htdocs\\project-root\\app\\Views\\pages\\LoanCompare_risk_view\\index.php', 99, [...])
+ 2 SYSTEMPATH\View\View.php(228): include('C:\\xampp\\htdocs\\project-root\\app\\Views\\pages\\LoanCompare_risk_view\\index.php')
+ 3 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/LoanCompare_risk_view/index', [], true)
+ 5 APPPATH\Controllers\LoanCompare.php(33): view('pages/LoanCompare_risk_view/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\LoanCompare->index()
+ 7 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LoanCompare))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-21 20:48:24 --> ErrorException: Undefined variable: amount1
+in APPPATH\Views\pages\LoanCompare_risk_view\index.php on line 99.
+ 1 APPPATH\Views\pages\LoanCompare_risk_view\index.php(99): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined variable: amount1', 'C:\\xampp\\htdocs\\project-root\\app\\Views\\pages\\LoanCompare_risk_view\\index.php', 99, [...])
+ 2 SYSTEMPATH\View\View.php(228): include('C:\\xampp\\htdocs\\project-root\\app\\Views\\pages\\LoanCompare_risk_view\\index.php')
+ 3 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/LoanCompare_risk_view/index', [], true)
+ 5 APPPATH\Controllers\LoanCompare.php(34): view('pages/LoanCompare_risk_view/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\LoanCompare->index()
+ 7 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LoanCompare))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-21 20:50:39 --> ErrorException: Undefined variable: amount1
+in APPPATH\Views\pages\LoanCompare_risk_view\index.php on line 99.
+ 1 APPPATH\Views\pages\LoanCompare_risk_view\index.php(99): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined variable: amount1', 'C:\\xampp\\htdocs\\project-root\\app\\Views\\pages\\LoanCompare_risk_view\\index.php', 99, [...])
+ 2 SYSTEMPATH\View\View.php(228): include('C:\\xampp\\htdocs\\project-root\\app\\Views\\pages\\LoanCompare_risk_view\\index.php')
+ 3 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/LoanCompare_risk_view/index', [], true)
+ 5 APPPATH\Controllers\LoanCompare.php(34): view('pages/LoanCompare_risk_view/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\LoanCompare->index()
+ 7 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LoanCompare))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-21 20:54:07 --> ErrorException: Undefined variable: amount1
+in APPPATH\Views\pages\LoanCompare_risk_view\index.php on line 99.
+ 1 APPPATH\Views\pages\LoanCompare_risk_view\index.php(99): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined variable: amount1', 'C:\\xampp\\htdocs\\project-root\\app\\Views\\pages\\LoanCompare_risk_view\\index.php', 99, [...])
+ 2 SYSTEMPATH\View\View.php(228): include('C:\\xampp\\htdocs\\project-root\\app\\Views\\pages\\LoanCompare_risk_view\\index.php')
+ 3 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/LoanCompare_risk_view/index', [], true)
+ 5 APPPATH\Controllers\LoanCompare.php(34): view('pages/LoanCompare_risk_view/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\LoanCompare->index()
+ 7 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LoanCompare))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-21 20:55:33 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "css/compare_risk_view.css"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('css/compare_risk_view.css')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('css/compare_risk_view.css', [], true)
+ 3 APPPATH\Controllers\LoanCompare.php(29): view('css/compare_risk_view.css', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\LoanCompare->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LoanCompare))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-21 20:56:17 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "css/compare_risk_view.css"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('css/compare_risk_view.css')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('css/compare_risk_view.css', [], true)
+ 3 APPPATH\Controllers\LoanCompare.php(29): view('css/compare_risk_view.css')
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\LoanCompare->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LoanCompare))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-21 21:02:50 --> ErrorException: Undefined variable: amount1
+in APPPATH\Views\pages\LoanCompare_risk_view\index.php on line 99.
+ 1 APPPATH\Views\pages\LoanCompare_risk_view\index.php(99): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined variable: amount1', 'C:\\xampp\\htdocs\\project-root\\app\\Views\\pages\\LoanCompare_risk_view\\index.php', 99, [...])
+ 2 SYSTEMPATH\View\View.php(228): include('C:\\xampp\\htdocs\\project-root\\app\\Views\\pages\\LoanCompare_risk_view\\index.php')
+ 3 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/LoanCompare_risk_view/index', [], true)
+ 5 APPPATH\Controllers\LoanCompare.php(34): view('pages/LoanCompare_risk_view/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\LoanCompare->index()
+ 7 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LoanCompare))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-21 21:04:16 --> ErrorException: Undefined variable: amount1
+in APPPATH\Views\pages\LoanCompare_risk_view\index.php on line 99.
+ 1 APPPATH\Views\pages\LoanCompare_risk_view\index.php(99): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined variable: amount1', 'C:\\xampp\\htdocs\\project-root\\app\\Views\\pages\\LoanCompare_risk_view\\index.php', 99, [...])
+ 2 SYSTEMPATH\View\View.php(228): include('C:\\xampp\\htdocs\\project-root\\app\\Views\\pages\\LoanCompare_risk_view\\index.php')
+ 3 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/LoanCompare_risk_view/index', [], true)
+ 5 APPPATH\Controllers\LoanCompare.php(34): view('pages/LoanCompare_risk_view/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\LoanCompare->index()
+ 7 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LoanCompare))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-21 21:06:55 --> ParseError: syntax error, unexpected '}', expecting ';'
+in APPPATH\Controllers\LoanCompare.php on line 33.
+ 1 SYSTEMPATH\Autoloader\Autoloader.php(290): CodeIgniter\Autoloader\Autoloader->includeFile('C:\\xampp\\htdocs\\project-root\\app\\Controllers\\LoanCompare.php')
+ 2 SYSTEMPATH\Autoloader\Autoloader.php(266): CodeIgniter\Autoloader\Autoloader->loadInNamespace('App\\Controllers\\LoanCompare')
+ 3 [internal function]: CodeIgniter\Autoloader\Autoloader->loadClass('App\\Controllers\\LoanCompare')
+ 4 [internal function]: spl_autoload_call('App\\Controllers\\LoanCompare')
+ 5 SYSTEMPATH\CodeIgniter.php(901): class_exists('\\App\\Controllers\\LoanCompare', true)
+ 6 SYSTEMPATH\CodeIgniter.php(490): CodeIgniter\CodeIgniter->startController()
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-21 21:14:26 --> CodeIgniter\Database\Exceptions\DatabaseException: You must set the database table to be used with your query.
+in SYSTEMPATH\Database\BaseConnection.php on line 884.
+ 1 SYSTEMPATH\Model.php(663): CodeIgniter\Database\BaseConnection->table(null)
+ 2 SYSTEMPATH\Model.php(869): CodeIgniter\Model->builder()
+ 3 APPPATH\Controllers\LoanCompare.php(21): CodeIgniter\Model->__call('getLoanComparisonData1', [])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\LoanCompare->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LoanCompare))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-21 21:16:14 --> CodeIgniter\Database\Exceptions\DatabaseException: You must set the database table to be used with your query.
+in SYSTEMPATH\Database\BaseConnection.php on line 884.
+ 1 SYSTEMPATH\Model.php(663): CodeIgniter\Database\BaseConnection->table(null)
+ 2 SYSTEMPATH\Model.php(869): CodeIgniter\Model->builder()
+ 3 APPPATH\Controllers\LoanCompare.php(21): CodeIgniter\Model->__call('getLoanComparisonData1', [])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\LoanCompare->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LoanCompare))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-07-21 21:17:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-07-21 21:31:57 --> Error: Class 'App\Models\all_member\allmemberModel' not found
+in APPPATH\Controllers\all_member\allmemberController.php on line 11.
+ 1 SYSTEMPATH\CodeIgniter.php(915): App\Controllers\all_member\allmemberController->__construct()
+ 2 SYSTEMPATH\CodeIgniter.php(494): CodeIgniter\CodeIgniter->createController()
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-21 21:33:06 --> Error: Class 'App\Models\all_member\allmemberModel' not found
+in APPPATH\Controllers\all_member\allmemberController.php on line 11.
+ 1 SYSTEMPATH\CodeIgniter.php(915): App\Controllers\all_member\allmemberController->__construct()
+ 2 SYSTEMPATH\CodeIgniter.php(494): CodeIgniter\CodeIgniter->createController()
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-21 21:38:27 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "pages/member/index.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('pages/member/index.php')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/member/index', [], true)
+ 3 APPPATH\Controllers\all_member\allmemberController.php(31): view('pages/member/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\all_member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-21 21:39:06 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "pages/member/index.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('pages/member/index.php')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/member/index', [], true)
+ 3 APPPATH\Controllers\all_member\allmemberController.php(31): view('pages/member/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\all_member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-07-21 21:49:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-21 21:53:52 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-21 21:54:02 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-07-21 21:54:43 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-21 21:55:01 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+CRITICAL - 2025-07-21 22:47:55 --> Error: Cannot use object of type stdClass as array
+in APPPATH\Views\pages\all_member\index.php on line 88.
+ 1 SYSTEMPATH\View\View.php(228): include()
+ 2 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 3 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/all_member/index', [], true)
+ 4 APPPATH\Controllers\all_member\allmemberController.php(35): view('pages/all_member/index', [...])
+ 5 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\all_member\allmemberController->index()
+ 6 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\allmemberController))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-21 22:48:17 --> Error: Cannot use object of type stdClass as array
+in APPPATH\Views\pages\all_member\index.php on line 88.
+ 1 SYSTEMPATH\View\View.php(228): include()
+ 2 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 3 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/all_member/index', [], true)
+ 4 APPPATH\Controllers\all_member\allmemberController.php(35): view('pages/all_member/index', [...])
+ 5 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\all_member\allmemberController->index()
+ 6 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\allmemberController))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-07-21 22:55:15 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-21 22:55:19 --> [search] Success: {"month":"01","year":"2025"}
+CRITICAL - 2025-07-21 22:59:32 --> ErrorException: Undefined variable: index
+in APPPATH\Views\pages\all_member\index.php on line 83.
+ 1 APPPATH\Views\pages\all_member\index.php(83): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined variable: index', 'C:\\xampp\\htdocs\\project-root\\app\\Views\\pages\\all_member\\index.php', 83, [...])
+ 2 SYSTEMPATH\View\View.php(228): include('C:\\xampp\\htdocs\\project-root\\app\\Views\\pages\\all_member\\index.php')
+ 3 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/all_member/index', [], true)
+ 5 APPPATH\Controllers\all_member\allmemberController.php(35): view('pages/all_member/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\all_member\allmemberController->index()
+ 7 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\allmemberController))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-21 23:00:23 --> ErrorException: Undefined variable: index
+in APPPATH\Views\pages\all_member\index.php on line 83.
+ 1 APPPATH\Views\pages\all_member\index.php(83): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined variable: index', 'C:\\xampp\\htdocs\\project-root\\app\\Views\\pages\\all_member\\index.php', 83, [...])
+ 2 SYSTEMPATH\View\View.php(228): include('C:\\xampp\\htdocs\\project-root\\app\\Views\\pages\\all_member\\index.php')
+ 3 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/all_member/index', [], true)
+ 5 APPPATH\Controllers\all_member\allmemberController.php(35): view('pages/all_member/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\all_member\allmemberController->index()
+ 7 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\allmemberController))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-21 23:46:43 --> CodeIgniter\HTTP\Exceptions\HTTPException: Request URI segment is out of range: "2"
+in SYSTEMPATH\HTTP\URI.php on line 562.
+ 1 SYSTEMPATH\HTTP\URI.php(562): CodeIgniter\HTTP\Exceptions\HTTPException::forURISegmentOutOfRange(2)
+ 2 APPPATH\Views\templates\navbar.php(34): CodeIgniter\HTTP\URI->getSegment(2)
+ 3 SYSTEMPATH\View\View.php(228): include('C:\\xampp\\htdocs\\project-root\\app\\Views\\templates\\navbar.php')
+ 4 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('templates/navbar', [], true)
+ 6 APPPATH\Controllers\Home.php(19): view('templates/navbar', [...])
+ 7 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2025-07-21 23:48:31 --> CodeIgniter\HTTP\Exceptions\HTTPException: Request URI segment is out of range: "2"
+in SYSTEMPATH\HTTP\URI.php on line 562.
+ 1 SYSTEMPATH\HTTP\URI.php(562): CodeIgniter\HTTP\Exceptions\HTTPException::forURISegmentOutOfRange(2)
+ 2 APPPATH\Views\templates\navbar.php(34): CodeIgniter\HTTP\URI->getSegment(2)
+ 3 SYSTEMPATH\View\View.php(228): include('C:\\xampp\\htdocs\\project-root\\app\\Views\\templates\\navbar.php')
+ 4 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('templates/navbar', [], true)
+ 6 APPPATH\Controllers\Home.php(19): view('templates/navbar', [...])
+ 7 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()

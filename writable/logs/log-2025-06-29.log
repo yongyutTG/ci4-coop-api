@@ -1,0 +1,1313 @@
+ERROR - 2025-06-29 11:20:12 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-06-29 11:20:12 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('
+            SELECT 
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                SUBSTRING(m.mem_date, 3, 2) as month,
+                SUBSTRING(m.mem_date, 5, 4) as year,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            AND SUBSTRING(m.mem_date, 3, 2) = ?
+            AND SUBSTRING(m.mem_date, 5, 4) = ?
+            ORDER BY m.mem_id ASC', [...])
+ 3 APPPATH\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-06-29 11:22:37 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-06-29 11:22:37 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('
+            SELECT 
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                SUBSTRING(m.mem_date, 3, 2) as month,
+                SUBSTRING(m.mem_date, 5, 4) as year,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            AND SUBSTRING(m.mem_date, 3, 2) = ?
+            AND SUBSTRING(m.mem_date, 5, 4) = ?
+            ORDER BY m.mem_id ASC', [...])
+ 3 APPPATH\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-06-29 11:23:34 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-06-29 11:23:34 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('
+            SELECT 
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                SUBSTRING(m.mem_date, 3, 2) as month,
+                SUBSTRING(m.mem_date, 5, 4) as year,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            AND SUBSTRING(m.mem_date, 3, 2) = ?
+            AND SUBSTRING(m.mem_date, 5, 4) = ?
+            ORDER BY m.mem_id ASC', [...])
+ 3 APPPATH\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-06-29 11:24:15 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-06-29 11:24:15 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('
+            SELECT 
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                SUBSTRING(m.mem_date, 3, 2) as month,
+                SUBSTRING(m.mem_date, 5, 4) as year,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            AND SUBSTRING(m.mem_date, 3, 2) = ?
+            AND SUBSTRING(m.mem_date, 5, 4) = ?
+            ORDER BY m.mem_id ASC', [...])
+ 3 APPPATH\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-06-29 11:26:56 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-06-29 11:26:56 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\MemberMasterModel.php(101): CodeIgniter\Database\BaseConnection->query('
+            SELECT 
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                SUBSTRING(m.mem_date, 3, 2) as month,
+                SUBSTRING(m.mem_date, 5, 4) as year,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            AND SUBSTRING(m.mem_date, 3, 2) = ?
+            AND SUBSTRING(m.mem_date, 5, 4) = ?
+            ORDER BY m.mem_id ASC', [...])
+ 3 APPPATH\Controllers\Api\MemberMasterController.php(36): App\Models\MemberMasterModel->getMembersByMonthYear('06', '2025')
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\MemberMasterController->search()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\MemberMasterController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-06-29 11:39:27 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\LoanCompareModel.php(53): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Models\LoanCompareModel.php(27): App\Models\LoanCompareModel->sumLoanGroup(1)
+#4 C:\xampp\htdocs\project-root\app\Controllers\LoanCompare.php(21): App\Models\LoanCompareModel->getLoanComparisonData()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\LoanCompare->index()
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LoanCompare))
+#7 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#9 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#10 {main}
+CRITICAL - 2025-06-29 11:39:27 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\LoanCompareModel.php(53): CodeIgniter\Database\BaseConnection->query('
+            SELECT SUM(l.lcont_amount_sal) AS total
+            FROM loan_tmp_contact l
+            JOIN loan_m_sub_name m ON l.l_type_code = m.l_type_code AND l.lsub_code = m.lsub_code
+            WHERE m.group_id = ? AND l.lcont_amount_sal > 0 AND l.lcont_status_cont <> \'P\'
+        ', [...])
+ 3 APPPATH\Models\LoanCompareModel.php(27): App\Models\LoanCompareModel->sumLoanGroup(1)
+ 4 APPPATH\Controllers\LoanCompare.php(21): App\Models\LoanCompareModel->getLoanComparisonData()
+ 5 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\LoanCompare->index()
+ 6 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LoanCompare))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-06-29 13:00:32 --> [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond.
+
+CRITICAL - 2025-06-29 13:00:32 --> CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond.
+
+in SYSTEMPATH\Database\BaseConnection.php on line 647.
+ 1 APPPATH\Models\member\allmemberModel.php(57): CodeIgniter\Database\BaseConnection->query('
+            SELECT 
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id 
+                AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            ORDER BY m.mem_id ASC
+        ')
+ 2 APPPATH\Controllers\member\allmemberController.php(16): App\Models\member\allmemberModel->getAllMembers()
+ 3 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 4 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 5 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 13:00:32 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond.
+
+in SYSTEMPATH\Database\SQLSRV\Connection.php on line 482.
+ 1 SYSTEMPATH\Database\BaseConnection.php(693): CodeIgniter\Database\SQLSRV\Connection->execute('
+            SELECT 
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id 
+                AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            ORDER BY m.mem_id ASC
+        ')
+ 2 SYSTEMPATH\Database\BaseConnection.php(607): CodeIgniter\Database\BaseConnection->simpleQuery('
+            SELECT 
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id 
+                AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            ORDER BY m.mem_id ASC
+        ')
+ 3 APPPATH\Models\member\allmemberModel.php(57): CodeIgniter\Database\BaseConnection->query('
+            SELECT 
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id 
+                AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            ORDER BY m.mem_id ASC
+        ')
+ 4 APPPATH\Controllers\member\allmemberController.php(16): App\Models\member\allmemberModel->getAllMembers()
+ 5 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 6 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 13:13:57 --> Error: Class 'App\Models\member\allmemberModel' not found
+in APPPATH\Controllers\member\allmemberController.php on line 11.
+ 1 SYSTEMPATH\CodeIgniter.php(915): App\Controllers\Member\allmemberController->__construct()
+ 2 SYSTEMPATH\CodeIgniter.php(494): CodeIgniter\CodeIgniter->createController()
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 13:14:34 --> Error: Class 'App\Models\member\allmemberModel' not found
+in APPPATH\Controllers\member\allmemberController.php on line 11.
+ 1 SYSTEMPATH\CodeIgniter.php(915): App\Controllers\Member\allmemberController->__construct()
+ 2 SYSTEMPATH\CodeIgniter.php(494): CodeIgniter\CodeIgniter->createController()
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 13:14:40 --> Error: Class 'App\Models\member\allmemberModel' not found
+in APPPATH\Controllers\member\allmemberController.php on line 11.
+ 1 SYSTEMPATH\CodeIgniter.php(915): App\Controllers\Member\allmemberController->__construct()
+ 2 SYSTEMPATH\CodeIgniter.php(494): CodeIgniter\CodeIgniter->createController()
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 13:15:14 --> Error: Class 'App\Models\member\allmemberModel' not found
+in APPPATH\Controllers\member\allmemberController.php on line 11.
+ 1 SYSTEMPATH\CodeIgniter.php(915): App\Controllers\Member\allmemberController->__construct()
+ 2 SYSTEMPATH\CodeIgniter.php(494): CodeIgniter\CodeIgniter->createController()
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 13:15:18 --> Error: Class 'App\Models\member\allmemberModel' not found
+in APPPATH\Controllers\member\allmemberController.php on line 11.
+ 1 SYSTEMPATH\CodeIgniter.php(915): App\Controllers\Member\allmemberController->__construct()
+ 2 SYSTEMPATH\CodeIgniter.php(494): CodeIgniter\CodeIgniter->createController()
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 13:16:53 --> Error: Class 'App\Models\member\allmemberModel' not found
+in APPPATH\Controllers\member\allmemberController.php on line 11.
+ 1 SYSTEMPATH\CodeIgniter.php(915): App\Controllers\Member\allmemberController->__construct()
+ 2 SYSTEMPATH\CodeIgniter.php(494): CodeIgniter\CodeIgniter->createController()
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 13:16:58 --> Error: Class 'App\Models\member\allmemberModel' not found
+in APPPATH\Controllers\member\allmemberController.php on line 11.
+ 1 SYSTEMPATH\CodeIgniter.php(915): App\Controllers\Member\allmemberController->__construct()
+ 2 SYSTEMPATH\CodeIgniter.php(494): CodeIgniter\CodeIgniter->createController()
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 13:18:40 --> Error: Class 'App\Models\member\allmemberModel' not found
+in APPPATH\Controllers\member\allmemberController.php on line 11.
+ 1 SYSTEMPATH\CodeIgniter.php(915): App\Controllers\Member\allmemberController->__construct()
+ 2 SYSTEMPATH\CodeIgniter.php(494): CodeIgniter\CodeIgniter->createController()
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 13:37:23 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "css/master-member.css"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('css/master-member.css')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('css/master-member.css', [], true)
+ 3 APPPATH\Controllers\member\allmemberController.php(22): view('css/master-member.css', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 13:38:14 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "public/css/master-member.css"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('public/css/master-member.css')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('public/css/master-member.css', [], true)
+ 3 APPPATH\Controllers\member\allmemberController.php(22): view('public/css/master-member.css', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 13:38:31 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "public/css/master-member.css"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('public/css/master-member.css')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('public/css/master-member.css', [], true)
+ 3 APPPATH\Controllers\member\allmemberController.php(22): view('public/css/master-member.css', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 13:44:28 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "pages/member/index.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('pages/member/index.php')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/member/index', [], true)
+ 3 APPPATH\Controllers\member\allmemberController.php(20): view('pages/member/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 13:44:31 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "pages/member/index.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('pages/member/index.php')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/member/index', [], true)
+ 3 APPPATH\Controllers\member\allmemberController.php(20): view('pages/member/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 13:45:14 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "pages/member/index.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('pages/member/index.php')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/member/index', [], true)
+ 3 APPPATH\Controllers\member\allmemberController.php(20): view('pages/member/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 13:46:40 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "pages/member/index.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('pages/member/index.php')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/member/index', [], true)
+ 3 APPPATH\Controllers\member\allmemberController.php(20): view('pages/member/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 13:46:47 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "pages/member/index.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('pages/member/index.php')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/member/index', [], true)
+ 3 APPPATH\Controllers\member\allmemberController.php(20): view('pages/member/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-06-29 13:47:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-06-29 13:47:15 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "pages/member/index.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('pages/member/index.php')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/member/index', [], true)
+ 3 APPPATH\Controllers\member\allmemberController.php(20): view('pages/member/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 13:48:16 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "pages/member/View-allmember.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('pages/member/View-allmember.php')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/member/View-allmember', [], true)
+ 3 APPPATH\Controllers\member\allmemberController.php(20): view('pages/member/View-allmember', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 13:52:53 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "pages/member/allmember.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('pages/member/allmember.php')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/member/allmember', [], true)
+ 3 APPPATH\Controllers\member\allmemberController.php(20): view('pages/member/allmember', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 13:52:55 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "pages/member/allmember.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('pages/member/allmember.php')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/member/allmember', [], true)
+ 3 APPPATH\Controllers\member\allmemberController.php(20): view('pages/member/allmember', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 13:59:15 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "<div class="container">templates/header.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('<div class="container">templates/header.php')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('<div class="container">templates/header', [], true)
+ 3 APPPATH\Controllers\member\allmemberController.php(18): view('<div class="container">templates/header', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 14:00:11 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "../templates/header.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('../templates/header.php')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('../templates/header', [], true)
+ 3 APPPATH\Controllers\member\allmemberController.php(18): view('../templates/header', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-06-29 14:06:19 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\member\allmemberModel.php(57): CodeIgniter\Database\BaseConnection->query('\r\n            S...')
+#3 C:\xampp\htdocs\project-root\app\Controllers\member\allmemberController.php(16): App\Models\member\allmemberModel->getAllMembers()
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-06-29 14:06:19 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\member\allmemberModel.php(57): CodeIgniter\Database\BaseConnection->query('
+            SELECT  Top 10
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id 
+                AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            ORDER BY m.mem_id ASC
+        ')
+ 3 APPPATH\Controllers\member\allmemberController.php(16): App\Models\member\allmemberModel->getAllMembers()
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-06-29 14:06:41 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\member\allmemberModel.php(57): CodeIgniter\Database\BaseConnection->query('\r\n            S...')
+#3 C:\xampp\htdocs\project-root\app\Controllers\member\allmemberController.php(16): App\Models\member\allmemberModel->getAllMembers()
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-06-29 14:06:41 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\member\allmemberModel.php(57): CodeIgniter\Database\BaseConnection->query('
+            SELECT  Top 10
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id 
+                AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            ORDER BY m.mem_id ASC
+        ')
+ 3 APPPATH\Controllers\member\allmemberController.php(16): App\Models\member\allmemberModel->getAllMembers()
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-06-29 14:07:00 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\member\allmemberModel.php(57): CodeIgniter\Database\BaseConnection->query('\r\n            S...')
+#3 C:\xampp\htdocs\project-root\app\Controllers\member\allmemberController.php(16): App\Models\member\allmemberModel->getAllMembers()
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-06-29 14:07:00 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\member\allmemberModel.php(57): CodeIgniter\Database\BaseConnection->query('
+            SELECT  Top 10
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id 
+                AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            ORDER BY m.mem_id ASC
+        ')
+ 3 APPPATH\Controllers\member\allmemberController.php(16): App\Models\member\allmemberModel->getAllMembers()
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-06-29 14:18:32 --> Memory limit of 10240 KB exceeded for buffered query
+CRITICAL - 2025-06-29 14:18:32 --> CodeIgniter\Database\Exceptions\DatabaseException: Memory limit of 10240 KB exceeded for buffered query
+in SYSTEMPATH\Database\BaseConnection.php on line 647.
+ 1 APPPATH\Models\member\allmemberModel.php(57): CodeIgniter\Database\BaseConnection->query('
+            SELECT  Top 40000
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id 
+                AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            ORDER BY m.mem_id ASC
+        ')
+ 2 APPPATH\Controllers\member\allmemberController.php(16): App\Models\member\allmemberModel->getAllMembers()
+ 3 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 4 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 5 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 14:18:32 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Memory limit of 10240 KB exceeded for buffered query
+in SYSTEMPATH\Database\SQLSRV\Connection.php on line 482.
+ 1 SYSTEMPATH\Database\BaseConnection.php(693): CodeIgniter\Database\SQLSRV\Connection->execute('
+            SELECT  Top 40000
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id 
+                AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            ORDER BY m.mem_id ASC
+        ')
+ 2 SYSTEMPATH\Database\BaseConnection.php(607): CodeIgniter\Database\BaseConnection->simpleQuery('
+            SELECT  Top 40000
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id 
+                AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            ORDER BY m.mem_id ASC
+        ')
+ 3 APPPATH\Models\member\allmemberModel.php(57): CodeIgniter\Database\BaseConnection->query('
+            SELECT  Top 40000
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id 
+                AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            ORDER BY m.mem_id ASC
+        ')
+ 4 APPPATH\Controllers\member\allmemberController.php(16): App\Models\member\allmemberModel->getAllMembers()
+ 5 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 6 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-06-29 14:22:36 --> Memory limit of 10240 KB exceeded for buffered query
+CRITICAL - 2025-06-29 14:22:36 --> CodeIgniter\Database\Exceptions\DatabaseException: Memory limit of 10240 KB exceeded for buffered query
+in SYSTEMPATH\Database\BaseConnection.php on line 647.
+ 1 APPPATH\Models\member\allmemberModel.php(57): CodeIgniter\Database\BaseConnection->query('
+            SELECT  Top 40000
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id 
+                AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            ORDER BY m.mem_id ASC
+        ')
+ 2 APPPATH\Controllers\member\allmemberController.php(16): App\Models\member\allmemberModel->getAllMembers()
+ 3 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 4 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 5 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 14:22:36 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Memory limit of 10240 KB exceeded for buffered query
+in SYSTEMPATH\Database\SQLSRV\Connection.php on line 482.
+ 1 SYSTEMPATH\Database\BaseConnection.php(693): CodeIgniter\Database\SQLSRV\Connection->execute('
+            SELECT  Top 40000
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id 
+                AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            ORDER BY m.mem_id ASC
+        ')
+ 2 SYSTEMPATH\Database\BaseConnection.php(607): CodeIgniter\Database\BaseConnection->simpleQuery('
+            SELECT  Top 40000
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id 
+                AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            ORDER BY m.mem_id ASC
+        ')
+ 3 APPPATH\Models\member\allmemberModel.php(57): CodeIgniter\Database\BaseConnection->query('
+            SELECT  Top 40000
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id 
+                AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            ORDER BY m.mem_id ASC
+        ')
+ 4 APPPATH\Controllers\member\allmemberController.php(16): App\Models\member\allmemberModel->getAllMembers()
+ 5 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 6 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 14:40:03 --> ParseError: syntax error, unexpected '<', expecting end of file
+in APPPATH\Views\pages\member\allmember.php on line 2.
+ 1 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('./pages/member/allmember', [], true)
+ 3 APPPATH\Controllers\member\allmemberController.php(31): view('./pages/member/allmember', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 14:40:07 --> ParseError: syntax error, unexpected '<', expecting end of file
+in APPPATH\Views\pages\member\allmember.php on line 2.
+ 1 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('./pages/member/allmember', [], true)
+ 3 APPPATH\Controllers\member\allmemberController.php(31): view('./pages/member/allmember', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 14:40:10 --> ParseError: syntax error, unexpected '<', expecting end of file
+in APPPATH\Views\pages\member\allmember.php on line 2.
+ 1 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('./pages/member/allmember', [], true)
+ 3 APPPATH\Controllers\member\allmemberController.php(31): view('./pages/member/allmember', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 14:40:12 --> ParseError: syntax error, unexpected '<', expecting end of file
+in APPPATH\Views\pages\member\allmember.php on line 2.
+ 1 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('./pages/member/allmember', [], true)
+ 3 APPPATH\Controllers\member\allmemberController.php(31): view('./pages/member/allmember', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 14:40:15 --> ParseError: syntax error, unexpected '<', expecting end of file
+in APPPATH\Views\pages\member\allmember.php on line 2.
+ 1 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('./pages/member/allmember', [], true)
+ 3 APPPATH\Controllers\member\allmemberController.php(31): view('./pages/member/allmember', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-06-29 14:40:20 --> ParseError: syntax error, unexpected '<', expecting end of file
+in APPPATH\Views\pages\member\allmember.php on line 2.
+ 1 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('./pages/member/allmember', [], true)
+ 3 APPPATH\Controllers\member\allmemberController.php(31): view('./pages/member/allmember', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-06-29 14:48:56 --> [search] No data found: {"month":"06","year":"2025"}
+ERROR - 2025-06-29 14:56:06 --> PDF Generation Error: Invalid file: "pdf_template.php"
+CRITICAL - 2025-06-29 15:41:24 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "loan_compare_view.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('loan_compare_view.php')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('loan_compare_view', [], true)
+ 3 APPPATH\Controllers\LoanCompareController.php(17): view('loan_compare_view', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\LoanCompareController->fetchData()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LoanCompareController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')

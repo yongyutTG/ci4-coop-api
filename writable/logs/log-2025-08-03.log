@@ -1,0 +1,408 @@
+INFO - 2025-08-03 13:56:40 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 13:56:40 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 13:58:25 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 13:58:25 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:09:31 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:09:31 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:11:22 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:11:22 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+ERROR - 2025-08-03 14:11:40 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\egp\egpModel.php(67): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\egp\egpController.php(38): App\Models\egp\egpModel->EgpgetMembersByMonthYear(50, 0, '08', '2025')
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\egp\EgpController->index()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\egp\EgpController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+ERROR - 2025-08-03 14:11:40 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Error: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+INFO - 2025-08-03 14:11:51 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:11:51 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:12:49 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:12:49 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:12:54 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:12:54 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:13:01 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:13:01 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:13:19 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:13:19 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:13:25 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:13:25 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:13:34 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:13:34 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:13:45 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:13:45 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:14:29 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:14:29 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:14:34 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:14:34 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:14:39 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:14:39 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:14:41 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:14:41 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:14:46 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:14:46 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:15:27 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:15:27 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:15:46 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:15:46 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:16:56 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:16:56 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:17:33 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:17:33 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:17:50 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:17:50 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:20:12 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:20:12 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:21:48 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:21:48 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:21:54 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:21:54 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:22:26 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:22:26 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:22:42 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:22:42 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:23:01 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:23:01 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:23:19 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:23:19 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:23:21 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:23:21 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:23:23 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:23:23 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:27:10 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:27:10 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:30:13 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:30:13 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:33:33 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:33:33 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+ERROR - 2025-08-03 14:37:14 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\new_member_model.php(57): CodeIgniter\Database\BaseConnection->query('\n            SE...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\Api\new_member_controller.php(37): App\Models\new_member_model->getMembersByMonthYear('08', '2025')
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Api\new_member_controller->search()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\new_member_controller))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-08-03 14:37:14 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\new_member_model.php(57): CodeIgniter\Database\BaseConnection->query('
+            SELECT 
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                SUBSTRING(m.mem_date, 3, 2) as mem_month,
+                SUBSTRING(m.mem_date, 5, 4) as mem_year,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            AND SUBSTRING(m.mem_date, 3, 2) = ?
+            AND SUBSTRING(m.mem_date, 5, 4) = ?', [...])
+ 3 APPPATH\Controllers\Api\new_member_controller.php(37): App\Models\new_member_model->getMembersByMonthYear('08', '2025')
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\new_member_controller->search()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\new_member_controller))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-08-03 14:37:28 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:37:28 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:37:30 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:37:30 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:37:33 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:37:33 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:37:43 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:37:43 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:37:46 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:37:46 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:38:04 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:38:04 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:40:06 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:40:06 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:40:10 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:40:10 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:40:12 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:40:12 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:40:16 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 08, year: 2025, IP: ::1
+INFO - 2025-08-03 14:40:16 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:40:31 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 262, month: 08, year: 2025, IP: ::1
+INFO - 2025-08-03 14:40:31 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:44:03 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 261, month: 08, year: 2025, IP: ::1
+INFO - 2025-08-03 14:44:03 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:44:36 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 260, month: 08, year: 2025, IP: ::1
+INFO - 2025-08-03 14:44:36 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:44:49 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 258, month: 08, year: 2025, IP: ::1
+INFO - 2025-08-03 14:44:49 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:44:55 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 256, month: 08, year: 2025, IP: ::1
+INFO - 2025-08-03 14:44:55 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:45:00 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 255, month: 08, year: 2025, IP: ::1
+INFO - 2025-08-03 14:45:00 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:45:05 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 254, month: 08, year: 2025, IP: ::1
+INFO - 2025-08-03 14:45:05 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 14:51:40 --> [search] Success: {"month":"05","year":"2025"}
+INFO - 2025-08-03 14:51:57 --> [search] ไม่พบข้อมูล: {"month":"06","year":"2025"}
+INFO - 2025-08-03 14:52:09 --> [search] Success: {"month":"04","year":"2025"}
+INFO - 2025-08-03 14:56:28 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 14:56:28 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 15:01:34 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 15:01:34 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 15:01:37 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 08, year: 2025, IP: ::1
+INFO - 2025-08-03 15:01:37 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 15:02:02 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 499, month: 08, year: 2025, IP: ::1
+INFO - 2025-08-03 15:02:02 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 15:02:10 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 498, month: 08, year: 2025, IP: ::1
+INFO - 2025-08-03 15:02:10 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 15:02:21 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 499, month: 08, year: 2025, IP: ::1
+INFO - 2025-08-03 15:02:21 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 15:02:28 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 498, month: 08, year: 2025, IP: ::1
+INFO - 2025-08-03 15:02:28 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 15:03:31 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 497, month: 08, year: 2025, IP: ::1
+INFO - 2025-08-03 15:03:31 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 15:04:08 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 08, year: 2025, IP: ::1
+INFO - 2025-08-03 15:04:08 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 15:06:34 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 15:06:34 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 15:06:37 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 08, year: 2025, IP: ::1
+INFO - 2025-08-03 15:06:37 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 15:06:56 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 131, month: 08, year: 2025, IP: ::1
+INFO - 2025-08-03 15:06:56 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 15:17:15 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 131, month: 12, year: 2025, IP: ::1
+INFO - 2025-08-03 15:17:15 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 15:20:49 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 197, month: 12, year: 2025, IP: ::1
+INFO - 2025-08-03 15:20:49 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 15:20:55 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 196, month: 12, year: 2025, IP: ::1
+INFO - 2025-08-03 15:20:55 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 15:23:18 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2025-08-03 15:25:37 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2025-08-03 16:51:19 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 16:51:19 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 17:08:34 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 17:08:34 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 17:08:39 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 01, year: 2025, IP: ::1
+INFO - 2025-08-03 17:08:39 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 17:08:51 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 15, month: 01, year: 2025, IP: ::1
+INFO - 2025-08-03 17:08:51 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 17:13:41 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 17:13:41 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+ERROR - 2025-08-03 17:13:44 --> [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name 'month'.
+ERROR - 2025-08-03 17:13:44 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Error: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name 'month'.
+INFO - 2025-08-03 17:14:27 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 17:14:27 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 17:14:49 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 17:14:49 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 17:14:53 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 17:14:53 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 17:17:02 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 17:17:02 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+ERROR - 2025-08-03 17:17:04 --> [Microsoft][ODBC Driver 17 for SQL Server]COUNT field incorrect or syntax error
+ERROR - 2025-08-03 17:17:04 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Error: [Microsoft][ODBC Driver 17 for SQL Server]COUNT field incorrect or syntax error
+INFO - 2025-08-03 17:18:02 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 17:18:02 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 17:18:06 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 17:18:06 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 17:18:10 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 08, year: 2025, IP: ::1
+INFO - 2025-08-03 17:18:10 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 17:19:26 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 17:19:26 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 17:19:29 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 08, year: 2025, IP: ::1
+INFO - 2025-08-03 17:19:29 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 17:19:34 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 08, year: 2025, IP: ::1
+INFO - 2025-08-03 17:19:34 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 17:19:52 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 08, year: 2025, IP: ::1
+INFO - 2025-08-03 17:19:52 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 19:00:16 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 19:00:16 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 19:00:52 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 19:00:52 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+CRITICAL - 2025-08-03 19:01:26 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "templates/navbar.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('templates/navbar.php')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('templates/navbar', [], true)
+ 3 APPPATH\Controllers\pages.php(21): view('templates/navbar', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Pages->view('home')
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Pages))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-08-03 19:08:37 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 19:08:37 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 19:14:59 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2025-08-03 19:17:37 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 19:17:37 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+CRITICAL - 2025-08-03 19:25:36 --> ErrorException: Undefined variable: current_datetime
+in APPPATH\Views\templates\navbar.php on line 22.
+ 1 APPPATH\Views\templates\navbar.php(22): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined variable: current_datetime', 'C:\\xampp\\htdocs\\project-root\\app\\Views\\templates\\navbar.php', 22, [...])
+ 2 SYSTEMPATH\View\View.php(228): include('C:\\xampp\\htdocs\\project-root\\app\\Views\\templates\\navbar.php')
+ 3 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('templates/navbar', [], true)
+ 5 APPPATH\Controllers\pages.php(21): view('templates/navbar', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Pages->view('home')
+ 7 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Pages))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-08-03 19:27:52 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 19:27:52 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 19:27:57 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 08, year: 2025, IP: ::1
+INFO - 2025-08-03 19:27:57 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+CRITICAL - 2025-08-03 19:31:09 --> ErrorException: Undefined variable: current_datetime
+in APPPATH\Views\templates\navbar.php on line 18.
+ 1 APPPATH\Views\templates\navbar.php(18): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined variable: current_datetime', 'C:\\xampp\\htdocs\\project-root\\app\\Views\\templates\\navbar.php', 18, [...])
+ 2 SYSTEMPATH\View\View.php(228): include('C:\\xampp\\htdocs\\project-root\\app\\Views\\templates\\navbar.php')
+ 3 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('templates/navbar', [], true)
+ 5 APPPATH\Controllers\pages.php(21): view('templates/navbar', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Pages->view('home')
+ 7 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Pages))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-08-03 19:31:52 --> ErrorException: Undefined variable: current_datetime
+in APPPATH\Views\pages\home.php on line 6.
+ 1 APPPATH\Views\pages\home.php(6): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined variable: current_datetime', 'C:\\xampp\\htdocs\\project-root\\app\\Views\\pages\\home.php', 6, [...])
+ 2 SYSTEMPATH\View\View.php(228): include('C:\\xampp\\htdocs\\project-root\\app\\Views\\pages\\home.php')
+ 3 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/home', [], true)
+ 5 APPPATH\Controllers\pages.php(22): view('pages/home', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Pages->view('home')
+ 7 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Pages))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-08-03 19:37:30 --> ErrorException: Undefined variable: current_datetime
+in APPPATH\Views\templates\navbar.php on line 29.
+ 1 APPPATH\Views\templates\navbar.php(29): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined variable: current_datetime', 'C:\\xampp\\htdocs\\project-root\\app\\Views\\templates\\navbar.php', 29, [...])
+ 2 SYSTEMPATH\View\View.php(228): include('C:\\xampp\\htdocs\\project-root\\app\\Views\\templates\\navbar.php')
+ 3 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('templates/navbar', [], true)
+ 5 APPPATH\Controllers\pages.php(21): view('templates/navbar', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Pages->view('home')
+ 7 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Pages))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-08-03 19:39:12 --> ErrorException: Undefined variable: data
+in APPPATH\Views\templates\navbar.php on line 29.
+ 1 APPPATH\Views\templates\navbar.php(29): CodeIgniter\Debug\Exceptions->errorHandler(8, 'Undefined variable: data', 'C:\\xampp\\htdocs\\project-root\\app\\Views\\templates\\navbar.php', 29, [...])
+ 2 SYSTEMPATH\View\View.php(228): include('C:\\xampp\\htdocs\\project-root\\app\\Views\\templates\\navbar.php')
+ 3 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('templates/navbar', [], true)
+ 5 APPPATH\Controllers\pages.php(21): view('templates/navbar', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Pages->view('home')
+ 7 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Pages))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-08-03 19:43:25 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 19:43:25 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 19:43:27 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 19:43:27 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 19:43:32 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 19:43:32 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+CRITICAL - 2025-08-03 19:49:48 --> ParseError: syntax error, unexpected '}', expecting ';'
+in APPPATH\Controllers\Home.php on line 19.
+ 1 SYSTEMPATH\Autoloader\Autoloader.php(290): CodeIgniter\Autoloader\Autoloader->includeFile('C:\\xampp\\htdocs\\project-root\\app\\Controllers\\Home.php')
+ 2 SYSTEMPATH\Autoloader\Autoloader.php(266): CodeIgniter\Autoloader\Autoloader->loadInNamespace('App\\Controllers\\Home')
+ 3 [internal function]: CodeIgniter\Autoloader\Autoloader->loadClass('App\\Controllers\\Home')
+ 4 [internal function]: spl_autoload_call('App\\Controllers\\Home')
+ 5 SYSTEMPATH\CodeIgniter.php(901): class_exists('\\App\\Controllers\\Home', true)
+ 6 SYSTEMPATH\CodeIgniter.php(490): CodeIgniter\CodeIgniter->startController()
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-08-03 20:03:55 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 20:03:55 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 20:03:59 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 20:03:59 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 20:04:23 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 20:04:23 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 20:04:26 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 08, year: 2025, IP: ::1
+INFO - 2025-08-03 20:04:26 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 20:04:54 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 20:04:54 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 20:05:22 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 20:05:22 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 21:25:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-03 21:25:47 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Controllers\Home.php(12): CodeIgniter\Database\BaseConnection->query('SELECT CONVERT(...')
+#3 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Home->index()
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#6 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#7 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#8 {main}
+CRITICAL - 2025-08-03 21:25:47 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Controllers\Home.php(12): CodeIgniter\Database\BaseConnection->query('SELECT CONVERT(VARCHAR, GETDATE(), 120) AS current_datetime')
+ 3 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Home->index()
+ 4 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 5 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-08-03 21:26:47 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 21:26:47 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 21:26:49 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 21:26:49 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 21:26:51 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 21:26:51 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 21:26:53 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 21:26:53 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-08-03 21:26:56 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-08-03 21:26:56 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful

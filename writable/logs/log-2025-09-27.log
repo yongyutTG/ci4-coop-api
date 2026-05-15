@@ -1,0 +1,12 @@
+INFO - 2025-09-27 23:44:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-27 23:44:34 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2025-09-27 23:45:01 --> [search] Success: {"month":"09","year":"2025"}
+INFO - 2025-09-27 23:45:18 --> [search] Success: {"month":"08","year":"2025"}
+INFO - 2025-09-27 23:46:06 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-09-27 23:46:06 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-09-27 23:46:11 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 09, year: 2025, IP: ::1
+INFO - 2025-09-27 23:46:11 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-09-27 23:47:00 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 150, month: 09, year: 2025, IP: ::1
+INFO - 2025-09-27 23:47:00 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-09-27 23:47:39 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-09-27 23:47:39 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful

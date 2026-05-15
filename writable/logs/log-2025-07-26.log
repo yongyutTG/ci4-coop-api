@@ -1,0 +1,1274 @@
+ERROR - 2025-07-26 17:18:10 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Error: Call to undefined method App\Models\all_member\allmemberModel::getMembersByMonthYear
+CRITICAL - 2025-07-26 17:18:10 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "errors/html/error_500.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('errors/html/error_500.php')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('errors/html/error_500', [], true)
+ 3 APPPATH\Controllers\all_member\allmemberController.php(47): view('errors/html/error_500', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\all_member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-07-26 17:18:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-07-26 17:19:18 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\new_member_model.php(58): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\Api\new_member_controller.php(37): App\Models\new_member_model->getMembersByMonthYear('07', '2025')
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Api\new_member_controller->search()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\new_member_controller))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-07-26 17:19:18 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\new_member_model.php(58): CodeIgniter\Database\BaseConnection->query('
+            SELECT 
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                SUBSTRING(m.mem_date, 3, 2) as month,
+                SUBSTRING(m.mem_date, 5, 4) as year,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            AND SUBSTRING(m.mem_date, 3, 2) = ?
+            AND SUBSTRING(m.mem_date, 5, 4) = ?
+            ORDER BY m.mem_id ASC', [...])
+ 3 APPPATH\Controllers\Api\new_member_controller.php(37): App\Models\new_member_model->getMembersByMonthYear('07', '2025')
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\new_member_controller->search()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\new_member_controller))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-07-26 17:45:47 --> [search] ไม่พบข้อมูล: {"month":"06","year":"2025"}
+INFO - 2025-07-26 17:45:53 --> [search] Success: {"month":"05","year":"2025"}
+INFO - 2025-07-26 17:46:09 --> [search] Success: {"month":"04","year":"2025"}
+ERROR - 2025-07-26 17:46:19 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Error: Call to undefined method App\Models\all_member\allmemberModel::getMembersByMonthYear
+CRITICAL - 2025-07-26 17:46:20 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "errors/html/error_500.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('errors/html/error_500.php')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('errors/html/error_500', [], true)
+ 3 APPPATH\Controllers\all_member\allmemberController.php(47): view('errors/html/error_500', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\all_member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-07-26 17:50:10 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 17:50:10 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 17:50:10 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 17:50:18 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 17:50:18 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 17:50:18 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 17:50:26 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 2, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 17:50:26 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 17:50:26 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 17:52:06 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 17:52:06 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 17:52:06 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 18:09:23 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 18:09:23 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 18:09:23 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 18:10:04 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 18:10:04 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 18:10:04 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 18:10:36 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 18:10:36 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 18:10:36 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 18:10:46 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 18:10:46 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 18:10:46 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 18:11:55 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 18:11:55 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 18:11:55 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 18:12:12 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 18:12:12 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 18:12:12 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+CRITICAL - 2025-07-26 18:54:29 --> BadMethodCallException: Call to undefined method App\Models\all_member\allmemberModel::countMembersByMonthYear
+in SYSTEMPATH\Model.php on line 879.
+ 1 APPPATH\Controllers\all_member\allmemberController.php(36): CodeIgniter\Model->__call('countMembersByMonthYear', [...])
+ 2 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\all_member\AllmemberController->index()
+ 3 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\AllmemberController))
+ 4 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-07-26 19:01:11 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\all_member\allmemberModel.php(66): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\all_member\allmemberController.php(35): App\Models\all_member\allmemberModel->getMembersByMonthYear('07', '2025', 50, 0)
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\all_member\AllmemberController->index()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\AllmemberController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-07-26 19:01:11 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\all_member\allmemberModel.php(66): CodeIgniter\Database\BaseConnection->query('
+            SELECT *
+            FROM (
+                SELECT 
+                    ROW_NUMBER() OVER (ORDER BY m.mem_id ASC) AS RowNum,
+                    m.mem_id,
+                    m.empid,
+                    p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                    m.shortname,
+                    m.tried_flg,
+                    m.id_card,
+                    m.country_code,
+                    mt.memtype,
+                    m.section_id,
+                    m.subsection_id,
+                    s.status_name,
+                    m.mem_date,
+                    SUBSTRING(m.mem_date, 3, 2) as month,
+                    SUBSTRING(m.mem_date, 5, 4) as year,
+                    m.kasean_date,
+                    m.tried_date,
+                    m.dmyretire,
+                    v.shr_sum_bth,
+                    v.shr_sum_bth / 10 AS shr_amount,
+                    m.address,
+                    m.tumbol,
+                    d.district_name,
+                    pr.province_name,
+                    m.zip_code,
+                    m.pager
+                FROM mem_h_member m
+                JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+                JOIN mem_m_province pr ON m.province_id = pr.province_id
+                JOIN mem_m_district d ON m.district_id = d.district_id 
+                    AND d.province_id = pr.province_id
+                JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+                JOIN mem_m_status s ON m.status_id = s.status_id
+                JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+                WHERE v.shr_sum_bth > 0
+                AND SUBSTRING(m.mem_date, 3, 2) <= ?
+                AND SUBSTRING(m.mem_date, 5, 4) <= ?
+            ) AS RowConstrainedResult
+            WHERE RowNum > 2025 AND RowNum <= (2025 + 07)
+            ORDER BY RowNum
+        ', [...])
+ 3 APPPATH\Controllers\all_member\allmemberController.php(35): App\Models\all_member\allmemberModel->getMembersByMonthYear('07', '2025', 50, 0)
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\all_member\AllmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\AllmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-07-26 21:16:43 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\all_member\allmemberModel.php(66): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\all_member\allmemberController.php(35): App\Models\all_member\allmemberModel->getMembersByMonthYear('07', '2025', 50, 0)
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\all_member\AllmemberController->index()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\AllmemberController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-07-26 21:16:43 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\all_member\allmemberModel.php(66): CodeIgniter\Database\BaseConnection->query('
+            SELECT *
+            FROM (
+                SELECT 
+                    ROW_NUMBER() OVER (ORDER BY m.mem_id ASC) AS RowNum,
+                    m.mem_id,
+                    m.empid,
+                    p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                    m.shortname,
+                    m.tried_flg,
+                    m.id_card,
+                    m.country_code,
+                    mt.memtype,
+                    m.section_id,
+                    m.subsection_id,
+                    s.status_name,
+                    m.mem_date,
+                    SUBSTRING(m.mem_date, 3, 2) as month,
+                    SUBSTRING(m.mem_date, 5, 4) as year,
+                    m.kasean_date,
+                    m.tried_date,
+                    m.dmyretire,
+                    v.shr_sum_bth,
+                    v.shr_sum_bth / 10 AS shr_amount,
+                    m.address,
+                    m.tumbol,
+                    d.district_name,
+                    pr.province_name,
+                    m.zip_code,
+                    m.pager
+                FROM mem_h_member m
+                JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+                JOIN mem_m_province pr ON m.province_id = pr.province_id
+                JOIN mem_m_district d ON m.district_id = d.district_id 
+                    AND d.province_id = pr.province_id
+                JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+                JOIN mem_m_status s ON m.status_id = s.status_id
+                JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+                WHERE v.shr_sum_bth > 0
+                AND SUBSTRING(m.mem_date, 3, 2) <= ?
+                AND SUBSTRING(m.mem_date, 5, 4) <= ?
+            ) AS RowConstrainedResult
+            WHERE RowNum > 2025 AND RowNum <= (2025 + 07)
+            ORDER BY RowNum
+        ', [...])
+ 3 APPPATH\Controllers\all_member\allmemberController.php(35): App\Models\all_member\allmemberModel->getMembersByMonthYear('07', '2025', 50, 0)
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\all_member\AllmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\AllmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-07-26 21:17:09 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\new_member_model.php(58): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\Api\new_member_controller.php(37): App\Models\new_member_model->getMembersByMonthYear('07', '2025')
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Api\new_member_controller->search()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\new_member_controller))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-07-26 21:17:09 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\new_member_model.php(58): CodeIgniter\Database\BaseConnection->query('
+            SELECT 
+                m.mem_id,
+                m.empid,
+                p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                m.shortname,
+                m.tried_flg,
+                m.id_card,
+                m.country_code,
+                mt.memtype,
+                m.section_id,
+                m.subsection_id,
+                s.status_name,
+                m.mem_date,
+                SUBSTRING(m.mem_date, 3, 2) as month,
+                SUBSTRING(m.mem_date, 5, 4) as year,
+                m.kasean_date,
+                m.tried_date,
+                m.dmyretire,
+                v.shr_sum_bth,
+                v.shr_sum_bth / 10 AS shr_amount,
+                m.address,
+                m.tumbol,
+                d.district_name,
+                pr.province_name,
+                m.zip_code,
+                m.pager
+            FROM mem_h_member m
+            JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+            JOIN mem_m_province pr ON m.province_id = pr.province_id
+            JOIN mem_m_district d ON m.district_id = d.district_id AND d.province_id = pr.province_id
+            JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+            JOIN mem_m_status s ON m.status_id = s.status_id
+            JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+            WHERE v.shr_sum_bth > 0
+            AND SUBSTRING(m.mem_date, 3, 2) = ?
+            AND SUBSTRING(m.mem_date, 5, 4) = ?
+            ORDER BY m.mem_id ASC', [...])
+ 3 APPPATH\Controllers\Api\new_member_controller.php(37): App\Models\new_member_model->getMembersByMonthYear('07', '2025')
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\new_member_controller->search()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\new_member_controller))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-07-26 21:17:31 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\all_member\allmemberModel.php(66): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\all_member\allmemberController.php(35): App\Models\all_member\allmemberModel->getMembersByMonthYear('07', '2025', 50, 0)
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\all_member\AllmemberController->index()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\AllmemberController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-07-26 21:17:31 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\all_member\allmemberModel.php(66): CodeIgniter\Database\BaseConnection->query('
+            SELECT *
+            FROM (
+                SELECT 
+                    ROW_NUMBER() OVER (ORDER BY m.mem_id ASC) AS RowNum,
+                    m.mem_id,
+                    m.empid,
+                    p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                    m.shortname,
+                    m.tried_flg,
+                    m.id_card,
+                    m.country_code,
+                    mt.memtype,
+                    m.section_id,
+                    m.subsection_id,
+                    s.status_name,
+                    m.mem_date,
+                    SUBSTRING(m.mem_date, 3, 2) as month,
+                    SUBSTRING(m.mem_date, 5, 4) as year,
+                    m.kasean_date,
+                    m.tried_date,
+                    m.dmyretire,
+                    v.shr_sum_bth,
+                    v.shr_sum_bth / 10 AS shr_amount,
+                    m.address,
+                    m.tumbol,
+                    d.district_name,
+                    pr.province_name,
+                    m.zip_code,
+                    m.pager
+                FROM mem_h_member m
+                JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+                JOIN mem_m_province pr ON m.province_id = pr.province_id
+                JOIN mem_m_district d ON m.district_id = d.district_id 
+                    AND d.province_id = pr.province_id
+                JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+                JOIN mem_m_status s ON m.status_id = s.status_id
+                JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+                WHERE v.shr_sum_bth > 0
+                AND SUBSTRING(m.mem_date, 3, 2) <= ?
+                AND SUBSTRING(m.mem_date, 5, 4) <= ?
+            ) AS RowConstrainedResult
+            WHERE RowNum > 2025 AND RowNum <= (2025 + 07)
+            ORDER BY RowNum
+        ', [...])
+ 3 APPPATH\Controllers\all_member\allmemberController.php(35): App\Models\all_member\allmemberModel->getMembersByMonthYear('07', '2025', 50, 0)
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\all_member\AllmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\AllmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-07-26 21:24:10 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\all_member\allmemberModel.php(66): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\all_member\allmemberController.php(34): App\Models\all_member\allmemberModel->getMembersByMonthYear(50, 0, NULL, NULL)
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\all_member\AllmemberController->index()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\AllmemberController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-07-26 21:24:10 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\all_member\allmemberModel.php(66): CodeIgniter\Database\BaseConnection->query('
+            SELECT *
+            FROM (
+                SELECT 
+                    ROW_NUMBER() OVER (ORDER BY m.mem_id ASC) AS RowNum,
+                    m.mem_id,
+                    m.empid,
+                    p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                    m.shortname,
+                    m.tried_flg,
+                    m.id_card,
+                    m.country_code,
+                    mt.memtype,
+                    m.section_id,
+                    m.subsection_id,
+                    s.status_name,
+                    m.mem_date,
+                    SUBSTRING(m.mem_date, 3, 2) as month,
+                    SUBSTRING(m.mem_date, 5, 4) as year,
+                    m.kasean_date,
+                    m.tried_date,
+                    m.dmyretire,
+                    v.shr_sum_bth,
+                    v.shr_sum_bth / 10 AS shr_amount,
+                    m.address,
+                    m.tumbol,
+                    d.district_name,
+                    pr.province_name,
+                    m.zip_code,
+                    m.pager
+                FROM mem_h_member m
+                JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+                JOIN mem_m_province pr ON m.province_id = pr.province_id
+                JOIN mem_m_district d ON m.district_id = d.district_id 
+                    AND d.province_id = pr.province_id
+                JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+                JOIN mem_m_status s ON m.status_id = s.status_id
+                JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+                WHERE v.shr_sum_bth > 0
+                AND SUBSTRING(m.mem_date, 3, 2) <= ?
+                AND SUBSTRING(m.mem_date, 5, 4) <= ?
+            ) AS RowConstrainedResult
+            WHERE RowNum > 0 AND RowNum <= (0 + 50)
+            ORDER BY RowNum
+        ', [...])
+ 3 APPPATH\Controllers\all_member\allmemberController.php(34): App\Models\all_member\allmemberModel->getMembersByMonthYear(50, 0, null, null)
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\all_member\AllmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\AllmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+ERROR - 2025-07-26 21:24:37 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\all_member\allmemberModel.php(66): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\all_member\allmemberController.php(34): App\Models\all_member\allmemberModel->getMembersByMonthYear(50, 0, NULL, NULL)
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\all_member\AllmemberController->index()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\AllmemberController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-07-26 21:24:37 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\all_member\allmemberModel.php(66): CodeIgniter\Database\BaseConnection->query('
+            SELECT *
+            FROM (
+                SELECT 
+                    ROW_NUMBER() OVER (ORDER BY m.mem_id ASC) AS RowNum,
+                    m.mem_id,
+                    m.empid,
+                    p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                    m.shortname,
+                    m.tried_flg,
+                    m.id_card,
+                    m.country_code,
+                    mt.memtype,
+                    m.section_id,
+                    m.subsection_id,
+                    s.status_name,
+                    m.mem_date,
+                    SUBSTRING(m.mem_date, 3, 2) as month,
+                    SUBSTRING(m.mem_date, 5, 4) as year,
+                    m.kasean_date,
+                    m.tried_date,
+                    m.dmyretire,
+                    v.shr_sum_bth,
+                    v.shr_sum_bth / 10 AS shr_amount,
+                    m.address,
+                    m.tumbol,
+                    d.district_name,
+                    pr.province_name,
+                    m.zip_code,
+                    m.pager
+                FROM mem_h_member m
+                JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+                JOIN mem_m_province pr ON m.province_id = pr.province_id
+                JOIN mem_m_district d ON m.district_id = d.district_id 
+                    AND d.province_id = pr.province_id
+                JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+                JOIN mem_m_status s ON m.status_id = s.status_id
+                JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+                WHERE v.shr_sum_bth > 0
+                AND SUBSTRING(m.mem_date, 3, 2) <= ?
+                AND SUBSTRING(m.mem_date, 5, 4) <= ?
+            ) AS RowConstrainedResult
+            WHERE RowNum > 0 AND RowNum <= (0 + 50)
+            ORDER BY RowNum
+        ', [...])
+ 3 APPPATH\Controllers\all_member\allmemberController.php(34): App\Models\all_member\allmemberModel->getMembersByMonthYear(50, 0, null, null)
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\all_member\AllmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\AllmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-07-26 21:26:35 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 21:26:35 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+ERROR - 2025-07-26 21:26:53 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\all_member\allmemberModel.php(66): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\all_member\allmemberController.php(35): App\Models\all_member\allmemberModel->getMembersByMonthYear('07', '2025', 50, 0)
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\all_member\AllmemberController->index()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\AllmemberController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-07-26 21:26:53 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\all_member\allmemberModel.php(66): CodeIgniter\Database\BaseConnection->query('
+            SELECT *
+            FROM (
+                SELECT 
+                    ROW_NUMBER() OVER (ORDER BY m.mem_id ASC) AS RowNum,
+                    m.mem_id,
+                    m.empid,
+                    p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+                    m.shortname,
+                    m.tried_flg,
+                    m.id_card,
+                    m.country_code,
+                    mt.memtype,
+                    m.section_id,
+                    m.subsection_id,
+                    s.status_name,
+                    m.mem_date,
+                    SUBSTRING(m.mem_date, 3, 2) as month,
+                    SUBSTRING(m.mem_date, 5, 4) as year,
+                    m.kasean_date,
+                    m.tried_date,
+                    m.dmyretire,
+                    v.shr_sum_bth,
+                    v.shr_sum_bth / 10 AS shr_amount,
+                    m.address,
+                    m.tumbol,
+                    d.district_name,
+                    pr.province_name,
+                    m.zip_code,
+                    m.pager
+                FROM mem_h_member m
+                JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+                JOIN mem_m_province pr ON m.province_id = pr.province_id
+                JOIN mem_m_district d ON m.district_id = d.district_id 
+                    AND d.province_id = pr.province_id
+                JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+                JOIN mem_m_status s ON m.status_id = s.status_id
+                JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+                WHERE v.shr_sum_bth > 0
+                AND SUBSTRING(m.mem_date, 3, 2) <= ?
+                AND SUBSTRING(m.mem_date, 5, 4) <= ?
+            ) AS RowConstrainedResult
+            WHERE RowNum > 2025 AND RowNum <= (2025 + 07)
+            ORDER BY RowNum
+        ', [...])
+ 3 APPPATH\Controllers\all_member\allmemberController.php(35): App\Models\all_member\allmemberModel->getMembersByMonthYear('07', '2025', 50, 0)
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\all_member\AllmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\AllmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-07-26 21:28:05 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 21:28:05 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 21:28:08 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 21:28:08 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 21:28:17 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 21:28:17 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 21:28:30 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 21:28:30 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 21:29:05 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-26 21:29:08 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-26 21:29:13 --> [search] ไม่พบข้อมูล: {"month":"06","year":"2025"}
+INFO - 2025-07-26 21:29:24 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-07-26 21:29:35 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2025-07-26 21:29:39 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 21:29:39 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 21:29:43 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 21:29:43 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 21:31:59 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 21:31:59 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 21:31:59 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 21:32:07 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 21:32:07 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 21:32:07 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 21:32:13 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 21:32:13 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 21:32:13 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 21:35:14 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 21:35:14 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 0
+INFO - 2025-07-26 21:35:14 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 21:35:18 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 21:35:18 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 0
+INFO - 2025-07-26 21:35:18 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+CRITICAL - 2025-07-26 21:41:41 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "members/all_members_view.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('members/all_members_view.php')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('members/all_members_view', [], true)
+ 3 APPPATH\Controllers\all_member\allmemberController.php(40): view('members/all_members_view', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\all_member\AllMemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\AllMemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-26 21:41:45 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "members/all_members_view.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('members/all_members_view.php')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('members/all_members_view', [], true)
+ 3 APPPATH\Controllers\all_member\allmemberController.php(40): view('members/all_members_view', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\all_member\AllMemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\AllMemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-26 21:41:52 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "members/all_members_view.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('members/all_members_view.php')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('members/all_members_view', [], true)
+ 3 APPPATH\Controllers\all_member\allmemberController.php(40): view('members/all_members_view', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\all_member\AllMemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\AllMemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-07-26 21:43:06 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 21:43:06 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 21:43:06 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 21:43:10 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 21:43:10 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 21:43:10 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 21:43:14 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 21:43:14 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 21:43:14 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 21:43:26 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 21:43:26 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 21:43:26 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 21:43:37 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 21:43:37 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 21:43:37 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 21:43:44 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 2, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 21:43:44 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 21:43:44 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 21:43:52 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 233, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 21:43:52 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 29
+INFO - 2025-07-26 21:43:52 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 21:44:11 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 21:44:11 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 21:44:11 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 21:44:35 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 21:44:35 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 21:44:35 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 21:45:04 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 21:45:04 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 21:45:04 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 21:45:11 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2023, IP: ::1
+INFO - 2025-07-26 21:45:11 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 10937, count_this_page: 50
+INFO - 2025-07-26 21:45:11 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 21:45:18 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 219, month: 07, year: 2023, IP: ::1
+INFO - 2025-07-26 21:45:18 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 10937, count_this_page: 21
+INFO - 2025-07-26 21:45:18 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 21:45:32 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2023, IP: ::1
+INFO - 2025-07-26 21:45:32 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 10937, count_this_page: 50
+INFO - 2025-07-26 21:45:32 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 21:45:47 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 21:45:47 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 21:45:47 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 21:48:23 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 21:48:23 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 21:48:23 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 21:52:25 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 21:52:25 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 21:52:25 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 21:52:30 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 21:52:30 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 21:52:30 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 21:52:36 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 21:52:36 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 21:52:36 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 21:55:15 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 21:55:15 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 21:55:15 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+CRITICAL - 2025-07-26 21:55:16 --> Error: Call to undefined function getMonthName()
+in APPPATH\Views\pages\all_member\index.php on line 69.
+ 1 SYSTEMPATH\View\View.php(228): include()
+ 2 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 3 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/all_member/index', [], true)
+ 4 APPPATH\Controllers\all_member\allmemberController.php(44): view('pages/all_member/index', [...])
+ 5 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\all_member\allmemberController->index()
+ 6 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\allmemberController))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-07-26 21:56:03 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 21:56:03 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 21:56:03 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+CRITICAL - 2025-07-26 21:56:04 --> Error: Call to undefined function getMonthName()
+in APPPATH\Views\pages\all_member\index.php on line 69.
+ 1 SYSTEMPATH\View\View.php(228): include()
+ 2 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 3 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/all_member/index', [], true)
+ 4 APPPATH\Controllers\all_member\allmemberController.php(44): view('pages/all_member/index', [...])
+ 5 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\all_member\allmemberController->index()
+ 6 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\allmemberController))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-07-26 22:00:25 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:00:25 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:00:25 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:00:30 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:00:30 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:00:30 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:00:47 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:00:47 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:00:47 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:00:51 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:00:51 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:00:51 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:01:51 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:01:51 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:01:51 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:01:55 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:01:55 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:01:55 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:02:00 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:02:00 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:02:00 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:02:03 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:02:03 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:02:03 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:02:18 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:02:18 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:02:18 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:02:21 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:02:21 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:02:21 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:03:27 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:03:27 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:03:27 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:03:31 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:03:31 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:03:31 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:05:43 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:05:43 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:05:43 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:05:46 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:05:46 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:05:46 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:05:57 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:05:57 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:05:57 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:06:00 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:06:00 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:06:00 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:06:03 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:06:03 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:06:03 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:06:37 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:06:37 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:06:37 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:06:40 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:06:40 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:06:40 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:06:58 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:06:58 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:06:58 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:07:00 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:07:00 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:07:00 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:07:25 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:07:25 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:07:25 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:07:29 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:07:29 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:07:29 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:07:59 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:07:59 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:07:59 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:08:02 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:08:02 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:08:02 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:08:39 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:08:39 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:08:39 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:08:42 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:08:42 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:08:42 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:08:48 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:08:48 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:08:48 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:13:40 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:13:40 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:13:40 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:13:43 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:13:43 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:13:43 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:14:21 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:14:21 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:14:21 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:14:25 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:14:25 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:14:25 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:14:33 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 233, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:14:33 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 29
+INFO - 2025-07-26 22:14:33 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:14:42 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:14:42 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:14:42 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:15:36 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:15:36 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:15:36 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:15:39 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:15:39 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:15:39 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:18:22 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:18:22 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:18:22 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:18:27 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:18:27 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:18:27 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:19:42 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:19:42 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:19:42 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:19:44 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:19:44 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:19:44 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:20:02 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:20:02 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:20:02 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:20:05 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:20:05 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:20:05 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:21:17 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:21:17 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:21:17 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:21:20 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:21:20 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:21:20 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:21:30 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:21:30 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:21:30 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:22:16 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:22:16 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:22:16 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:22:19 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:22:19 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:22:19 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:24:01 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:24:01 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:24:01 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:24:04 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:24:04 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:24:04 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:24:35 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:24:35 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:24:35 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:24:38 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:24:38 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:24:38 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:27:16 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:27:16 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:27:16 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:27:23 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:27:23 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:27:23 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:29:12 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:29:12 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:29:12 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:30:57 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:30:57 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:30:57 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:33:27 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:33:27 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:33:27 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:33:33 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:33:33 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:33:33 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:33:49 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:33:49 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:33:49 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:34:14 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:34:14 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:34:14 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:34:18 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:34:18 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:34:18 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:34:33 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:34:33 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:34:33 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:34:38 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:34:38 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:34:38 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:35:03 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:35:03 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:35:03 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:35:10 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:35:10 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:35:10 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:35:13 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:35:13 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:35:13 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:36:30 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:36:30 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:36:30 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:36:50 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:36:50 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:36:50 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:37:06 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:37:06 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:37:06 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:37:10 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:37:10 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:37:10 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:39:12 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-26 22:39:17 --> [search] Success: {"month":"03","year":"2025"}
+INFO - 2025-07-26 22:39:47 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:39:47 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:39:47 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:39:52 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:39:52 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:39:52 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:40:22 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-26 22:40:27 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-26 22:55:20 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:55:20 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:55:20 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:55:25 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:55:25 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:55:25 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:55:32 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:55:32 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:55:32 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:55:38 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:55:38 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:55:38 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:55:49 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:55:49 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:55:49 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:56:21 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:56:21 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:56:21 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:56:35 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:56:35 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:56:35 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:56:38 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:56:38 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:56:38 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:56:43 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:56:43 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:56:43 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:56:52 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:56:52 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:56:52 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:59:13 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:59:13 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:59:13 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:59:18 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:59:18 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:59:18 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:59:25 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 2, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 22:59:25 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 22:59:25 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:59:31 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:59:31 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:59:31 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:59:36 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:59:36 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:59:36 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:59:44 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:59:44 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:59:44 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:59:50 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:59:50 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:59:50 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 22:59:56 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 22:59:56 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 22:59:56 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:00:03 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:00:03 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:00:03 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:03:23 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:03:23 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:03:23 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:03:30 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:03:30 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:03:30 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:03:34 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 23:03:34 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 23:03:34 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:08:36 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-26 23:08:43 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:08:43 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:08:43 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:08:49 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:08:49 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:08:49 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:08:55 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:08:55 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:08:55 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:09:01 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:09:01 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:09:01 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:09:07 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 23:09:07 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 23:09:07 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:10:11 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:10:11 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:10:11 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:10:16 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 23:10:16 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 23:10:16 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:10:28 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:10:28 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:10:28 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:10:39 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:10:39 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:10:39 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:12:20 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:12:20 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:12:20 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:12:24 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 23:12:24 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 23:12:24 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:12:33 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:12:33 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:12:33 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:12:36 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 23:12:36 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 23:12:36 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:12:41 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:12:41 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:12:41 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:12:45 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 23:12:45 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 23:12:45 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:13:14 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:13:14 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:13:14 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:13:27 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 23:13:27 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 23:13:27 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:14:44 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-26 23:14:48 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-07-26 23:14:56 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:14:56 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:14:56 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:14:58 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 23:14:58 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 23:14:58 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:15:40 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:15:40 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:15:40 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:15:45 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 23:15:45 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 23:15:45 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:16:57 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:16:57 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:16:57 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:17:04 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 23:17:04 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 23:17:04 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:17:38 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 23:17:38 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 23:17:38 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:22:59 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-26 23:23:10 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-26 23:30:52 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:30:52 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:30:52 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:31:32 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:31:32 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:31:32 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:32:05 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:32:05 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:32:05 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:32:46 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:32:46 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:32:46 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:32:54 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 23:32:54 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 23:32:54 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:33:14 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:33:14 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:33:14 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:34:40 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:34:40 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:34:40 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:35:39 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:35:39 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:35:39 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:36:02 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:36:02 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:36:02 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:39:02 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:39:02 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:39:02 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:39:13 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:39:13 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:39:13 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:39:55 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:39:55 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:39:55 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:40:39 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:40:39 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:40:39 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:40:49 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 23:40:49 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 23:40:49 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:41:06 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 233, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 23:41:06 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 29
+INFO - 2025-07-26 23:41:06 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:41:11 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 23:41:12 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 23:41:12 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:41:23 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:41:23 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:41:23 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:42:48 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:42:48 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:42:48 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:43:29 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:43:29 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:43:29 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:43:45 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:43:45 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:43:45 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:43:50 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:43:50 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:43:50 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:43:53 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:43:53 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:43:53 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:43:58 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:43:58 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:43:58 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:44:52 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:44:52 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:44:52 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:45:13 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:45:13 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:45:13 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:46:22 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 23:46:22 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 23:46:22 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:46:41 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-26 23:46:45 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-26 23:46:55 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:46:55 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:46:55 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:46:58 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 23:46:58 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 23:46:58 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:50:11 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 23:50:11 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 23:50:11 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:50:24 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:50:24 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:50:24 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:50:27 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 23:50:27 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 23:50:27 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:51:48 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 23:51:48 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 23:51:48 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:51:55 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:51:55 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:51:55 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:52:03 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 23:52:03 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 23:52:03 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:52:33 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:52:33 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:52:33 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:52:40 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:52:40 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:52:40 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:53:19 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:53:19 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:53:19 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:56:43 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:56:43 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:56:43 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:57:00 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:57:00 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:57:00 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:57:46 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:57:46 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:57:46 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:57:54 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-26 23:57:54 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 11645, count_this_page: 50
+INFO - 2025-07-26 23:57:54 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:58:49 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:58:49 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:58:49 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:59:29 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:59:29 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:59:29 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-26 23:59:33 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-26 23:59:33 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] Response - total: 0, count_this_page: 0
+INFO - 2025-07-26 23:59:33 --> [จำนวนรายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful

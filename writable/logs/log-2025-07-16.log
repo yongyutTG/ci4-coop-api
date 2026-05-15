@@ -1,0 +1,72 @@
+INFO - 2025-07-16 00:51:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-16 00:51:34 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2025-07-16 00:53:08 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-16 00:53:13 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-07-16 01:08:26 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-16 01:08:33 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-07-16 01:11:44 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+CRITICAL - 2025-07-16 01:18:58 --> ParseError: syntax error, unexpected end of file, expecting elseif (T_ELSEIF) or else (T_ELSE) or endif (T_ENDIF)
+in APPPATH\Views\pages\LoanCompare_risk_view\index.php on line 374.
+ 1 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/LoanCompare_risk_view/index', [], true)
+ 3 APPPATH\Controllers\LoanCompare.php(29): view('pages/LoanCompare_risk_view/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\LoanCompare->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LoanCompare))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-07-16 01:39:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-07-16 01:47:33 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-16 01:47:37 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-07-16 18:18:34 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-16 18:18:39 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-07-16 18:23:02 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-16 18:23:15 --> [search] ไม่พบข้อมูล: {"month":"06","year":"2025"}
+INFO - 2025-07-16 18:23:24 --> [search] Success: {"month":"05","year":"2025"}
+INFO - 2025-07-16 18:23:33 --> [search] ไม่พบข้อมูล: {"month":"06","year":"2025"}
+INFO - 2025-07-16 18:23:40 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-16 18:24:44 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-16 18:24:49 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-16 18:25:25 --> [search] Success: {"month":"03","year":"2025"}
+INFO - 2025-07-16 18:25:36 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-16 18:25:39 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+CRITICAL - 2025-07-16 18:38:00 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "pages/member/index.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('pages/member/index.php')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/member/index', [], true)
+ 3 APPPATH\Controllers\member\allmemberController.php(31): view('pages/member/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-16 18:47:27 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "pages/member/index.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('pages/member/index.php')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/member/index', [], true)
+ 3 APPPATH\Controllers\member\allmemberController.php(31): view('pages/member/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-16 18:51:38 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "pages/member/index.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('pages/member/index.php')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/member/index', [], true)
+ 3 APPPATH\Controllers\member\allmemberController.php(31): view('pages/member/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-16 18:52:03 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "pages/member/index.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('pages/member/index.php')
+ 2 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/member/index', [], true)
+ 3 APPPATH\Controllers\member\allmemberController.php(31): view('pages/member/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Member\allmemberController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member\allmemberController))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')

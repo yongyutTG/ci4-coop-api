@@ -1,0 +1,292 @@
+INFO - 2025-07-31 00:07:33 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-31 00:07:33 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-31 00:09:14 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-31 00:09:14 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-31 00:09:25 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-31 00:09:25 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+CRITICAL - 2025-07-31 00:10:09 --> CodeIgniter\HTTP\Exceptions\HTTPException: Request URI segment is out of range: "0"
+in SYSTEMPATH\HTTP\URI.php on line 558.
+ 1 SYSTEMPATH\HTTP\URI.php(558): CodeIgniter\HTTP\Exceptions\HTTPException::forURISegmentOutOfRange(0)
+ 2 APPPATH\Views\templates\navbar.php(28): CodeIgniter\HTTP\URI->getSegment(0)
+ 3 SYSTEMPATH\View\View.php(228): include('C:\\xampp\\htdocs\\project-root\\app\\Views\\templates\\navbar.php')
+ 4 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('templates/navbar', [], true)
+ 6 APPPATH\Controllers\pages.php(21): view('templates/navbar', [...])
+ 7 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Pages->view('home')
+ 8 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Pages))
+ 9 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-07-31 00:10:48 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-31 00:10:48 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+ERROR - 2025-07-31 00:11:05 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\LoanCompareModel.php(53): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Models\LoanCompareModel.php(27): App\Models\LoanCompareModel->sumLoanGroup(1)
+#4 C:\xampp\htdocs\project-root\app\Controllers\LoanCompare.php(21): App\Models\LoanCompareModel->getLoanComparisonData()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\LoanCompare->index()
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LoanCompare))
+#7 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#9 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#10 {main}
+CRITICAL - 2025-07-31 00:11:05 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\LoanCompareModel.php(53): CodeIgniter\Database\BaseConnection->query('
+            SELECT SUM(l.lcont_amount_sal) AS total
+            FROM loan_tmp_contact l
+            JOIN loan_m_sub_name m ON l.l_type_code = m.l_type_code AND l.lsub_code = m.lsub_code
+            WHERE m.group_id = ? AND l.lcont_amount_sal > 0 AND l.lcont_status_cont <> \'P\'
+        ', [...])
+ 3 APPPATH\Models\LoanCompareModel.php(27): App\Models\LoanCompareModel->sumLoanGroup(1)
+ 4 APPPATH\Controllers\LoanCompare.php(21): App\Models\LoanCompareModel->getLoanComparisonData()
+ 5 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\LoanCompare->index()
+ 6 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LoanCompare))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-07-31 00:11:09 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-31 00:11:09 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-31 00:11:55 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-31 00:11:55 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-31 00:12:50 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-31 00:12:50 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-31 00:13:09 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-31 00:13:09 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-31 00:40:45 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-31 00:40:45 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-31 00:40:50 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-31 00:40:50 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-31 00:42:21 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-31 00:42:21 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+ERROR - 2025-07-31 00:42:49 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\all_member\allmemberModel.php(67): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\all_member\allmemberController.php(38): App\Models\all_member\allmemberModel->getMembersByMonthYear(50, 0, '07', '2025')
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\all_member\AllMemberController->index()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\all_member\AllMemberController))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+ERROR - 2025-07-31 00:42:49 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Error: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.
+ SQLSTATE: 08001, code: 258
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 258
+INFO - 2025-07-31 13:05:16 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-31 13:05:16 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-31 17:38:20 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-31 17:38:20 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-31 17:38:26 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-31 17:38:26 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-31 17:59:57 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-31 17:59:57 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-31 18:00:09 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 233, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-31 18:00:09 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-31 18:00:29 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-31 18:00:34 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-31 18:00:34 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-31 18:00:36 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-31 18:00:36 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-31 18:01:00 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-31 18:01:00 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-31 22:05:45 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-31 22:05:53 --> [search] ไม่พบข้อมูล: {"month":"06","year":"2025"}
+INFO - 2025-07-31 22:06:00 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-31 22:06:00 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-31 22:06:08 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-31 22:06:08 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-31 22:06:22 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 233, month: 07, year: 2025, IP: ::1
+INFO - 2025-07-31 22:06:22 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+CRITICAL - 2025-07-31 22:19:31 --> Error: Class 'App\Models\new_member_model' not found
+in APPPATH\Controllers\Api\new_member_controller.php on line 11.
+ 1 SYSTEMPATH\CodeIgniter.php(915): App\Controllers\Api\new_member_controller->__construct()
+ 2 SYSTEMPATH\CodeIgniter.php(494): CodeIgniter\CodeIgniter->createController()
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-31 22:19:35 --> Error: Class 'App\Models\new_member_model' not found
+in APPPATH\Controllers\Api\new_member_controller.php on line 11.
+ 1 SYSTEMPATH\CodeIgniter.php(915): App\Controllers\Api\new_member_controller->__construct()
+ 2 SYSTEMPATH\CodeIgniter.php(494): CodeIgniter\CodeIgniter->createController()
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-31 22:19:56 --> Error: Class 'App\Models\new_member_model' not found
+in APPPATH\Controllers\Api\new_member_controller.php on line 11.
+ 1 SYSTEMPATH\CodeIgniter.php(915): App\Controllers\Api\new_member_controller->__construct()
+ 2 SYSTEMPATH\CodeIgniter.php(494): CodeIgniter\CodeIgniter->createController()
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-31 22:21:51 --> Error: Class 'App\Models\new_member_model' not found
+in APPPATH\Controllers\Api\new_member_controller.php on line 11.
+ 1 SYSTEMPATH\CodeIgniter.php(915): App\Controllers\Api\new_member_controller->__construct()
+ 2 SYSTEMPATH\CodeIgniter.php(494): CodeIgniter\CodeIgniter->createController()
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-31 22:21:58 --> Error: Class 'App\Models\new_member_model' not found
+in APPPATH\Controllers\Api\new_member_controller.php on line 11.
+ 1 SYSTEMPATH\CodeIgniter.php(915): App\Controllers\Api\new_member_controller->__construct()
+ 2 SYSTEMPATH\CodeIgniter.php(494): CodeIgniter\CodeIgniter->createController()
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-31 22:22:12 --> Error: Class 'App\Models\new_member_model' not found
+in APPPATH\Controllers\Api\new_member_controller.php on line 11.
+ 1 SYSTEMPATH\CodeIgniter.php(915): App\Controllers\Api\new_member_controller->__construct()
+ 2 SYSTEMPATH\CodeIgniter.php(494): CodeIgniter\CodeIgniter->createController()
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-31 22:23:14 --> Error: Class 'App\Models\new_member_model' not found
+in APPPATH\Controllers\Api\new_member_controller.php on line 11.
+ 1 SYSTEMPATH\CodeIgniter.php(915): App\Controllers\Api\new_member_controller->__construct()
+ 2 SYSTEMPATH\CodeIgniter.php(494): CodeIgniter\CodeIgniter->createController()
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-31 22:24:30 --> Error: Class 'App\Models\new_member_model' not found
+in APPPATH\Controllers\Api\new_member_controller.php on line 11.
+ 1 SYSTEMPATH\CodeIgniter.php(915): App\Controllers\Api\new_member_controller->__construct()
+ 2 SYSTEMPATH\CodeIgniter.php(494): CodeIgniter\CodeIgniter->createController()
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-31 22:24:35 --> Error: Class 'App\Models\new_member_model' not found
+in APPPATH\Controllers\Api\new_member_controller.php on line 11.
+ 1 SYSTEMPATH\CodeIgniter.php(915): App\Controllers\Api\new_member_controller->__construct()
+ 2 SYSTEMPATH\CodeIgniter.php(494): CodeIgniter\CodeIgniter->createController()
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+CRITICAL - 2025-07-31 22:24:50 --> Error: Class 'App\Models\new_member_model' not found
+in APPPATH\Controllers\Api\new_member_controller.php on line 11.
+ 1 SYSTEMPATH\CodeIgniter.php(915): App\Controllers\Api\new_member_controller->__construct()
+ 2 SYSTEMPATH\CodeIgniter.php(494): CodeIgniter\CodeIgniter->createController()
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')
+INFO - 2025-07-31 22:25:37 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-31 22:25:44 --> [search] ไม่พบข้อมูล: {"month":"06","year":"2025"}
+INFO - 2025-07-31 22:25:50 --> [search] Success: {"month":"05","year":"2025"}
+INFO - 2025-07-31 22:33:33 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-31 22:42:44 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-07-31 22:43:04 --> [search] Success: {"month":"02","year":"2025"}
+INFO - 2025-07-31 22:43:11 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-31 22:43:19 --> [search] ไม่พบข้อมูล: {"month":"06","year":"2025"}
+INFO - 2025-07-31 22:43:24 --> [search] Success: {"month":"05","year":"2025"}
+INFO - 2025-07-31 22:44:58 --> [search] ไม่พบข้อมูล: {"month":"06","year":"2025"}
+INFO - 2025-07-31 22:45:02 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-31 22:45:08 --> [search] Success: {"month":"05","year":"2025"}
+INFO - 2025-07-31 22:50:21 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-31 22:52:26 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-31 22:52:38 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-07-31 23:06:04 --> ดึงข้อมูลสมาชิกสำเร็จ memid: 038036
+INFO - 2025-07-31 23:10:24 --> [search] Success: {"month":"05","year":"2025"}
+INFO - 2025-07-31 23:10:32 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-31 23:10:48 --> [search] Success: {"month":"07","year":"2024"}
+INFO - 2025-07-31 23:11:20 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-31 23:11:24 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-31 23:11:57 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-31 23:12:06 --> [search] Success: {"month":"05","year":"2025"}
+INFO - 2025-07-31 23:12:14 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-31 23:20:39 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-31 23:20:48 --> [search] ไม่พบข้อมูล: {"month":"06","year":"2025"}
+INFO - 2025-07-31 23:20:53 --> [search] Success: {"month":"05","year":"2025"}
+INFO - 2025-07-31 23:22:30 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] Request - page: 1, month: , year: , IP: ::1
+INFO - 2025-07-31 23:22:30 --> [รายชื่อสมาชิกทั้งหมดประจำเดือน] View member list successful
+INFO - 2025-07-31 23:22:38 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-31 23:35:21 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-07-31 23:35:37 --> [search] ไม่พบข้อมูล: {"month":"06","year":"2025"}
+INFO - 2025-07-31 23:35:40 --> [search] ไม่พบข้อมูล: {"month":"06","year":"2025"}
+INFO - 2025-07-31 23:35:45 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-31 23:38:39 --> [search] Success: {"month":"05","year":"2025"}
+INFO - 2025-07-31 23:38:44 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-31 23:38:55 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-31 23:39:01 --> [search] Success: {"month":"01","year":"2025"}
+INFO - 2025-07-31 23:43:49 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+INFO - 2025-07-31 23:43:56 --> [search] Success: {"month":"05","year":"2025"}
+INFO - 2025-07-31 23:44:02 --> [search] ไม่พบข้อมูล: {"month":"06","year":"2025"}
+INFO - 2025-07-31 23:44:06 --> [search] ไม่พบข้อมูล: {"month":"08","year":"2025"}
+INFO - 2025-07-31 23:44:11 --> [search] ไม่พบข้อมูล: {"month":"07","year":"2025"}
+ERROR - 2025-07-31 23:46:22 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: A socket operation was attempted to an unreachable host.
+ SQLSTATE: 08001, code: 10065
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 10065 in C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\SQLSRV\Connection.php:142
+Stack trace:
+#0 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(392): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\project-root\app\Models\new_member_model.php(60): CodeIgniter\Database\BaseConnection->query('\r\n        SELEC...', Array)
+#3 C:\xampp\htdocs\project-root\app\Controllers\Api\new_member_controller.php(28): App\Models\new_member_Model->getNewMembersByMonthYear('07', '2025')
+#4 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(943): App\Controllers\Api\new_member_controller->search()
+#5 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\new_member_controller))
+#6 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\project-root\public\index.php(88): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\project-root\vendor\codeigniter4\framework\system\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs...')
+#9 {main}
+CRITICAL - 2025-07-31 23:46:22 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [sqlsrv]: [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: A socket operation was attempted to an unreachable host.
+ SQLSTATE: 08001, code: 10065
+[Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. SQLSTATE: 08001, code: 10065
+in SYSTEMPATH\Database\BaseConnection.php on line 428.
+ 1 SYSTEMPATH\Database\BaseConnection.php(575): CodeIgniter\Database\BaseConnection->initialize()
+ 2 APPPATH\Models\new_member_model.php(60): CodeIgniter\Database\BaseConnection->query('
+        SELECT 
+            m.mem_id,
+            m.empid,
+            p.ptitle_name + \' \' + m.fname + \' \' + m.lname AS fullname,
+            m.shortname,
+            m.tried_flg,
+            m.id_card,
+            m.country_code,
+            mt.memtype,
+            m.section_id,
+            m.subsection_id,
+            s.status_name,
+            m.mem_date,
+            m.kasean_date,
+            m.tried_date,
+            m.dmyretire,
+            v.shr_sum_bth,
+            m.address,
+            m.tumbol,
+            d.district_name,
+            pr.province_name,
+            m.zip_code,
+            m.pager
+        FROM mem_h_member m
+        JOIN view_shr_mem_new v ON m.mem_id = v.mem_id
+        JOIN mem_m_province pr ON m.province_id = pr.province_id
+        JOIN mem_m_district d ON m.district_id = d.district_id AND d.province_id = pr.province_id
+        JOIN mem_m_memtype mt ON m.memtype_id = mt.memtype_id
+        JOIN mem_m_status s ON m.status_id = s.status_id
+        JOIN mem_m_ptitle p ON m.ptitle_id = p.ptitle_id
+        WHERE v.shr_sum_bth > 0
+        AND SUBSTRING(m.mem_date, 3, 2) = ?
+        AND SUBSTRING(m.mem_date, 5, 4) = ?
+    ', [...])
+ 3 APPPATH\Controllers\Api\new_member_controller.php(28): App\Models\new_member_Model->getNewMembersByMonthYear('07', '2025')
+ 4 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Api\new_member_controller->search()
+ 5 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api\new_member_controller))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(88): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('C:\\xampp\\htdocs\\project-root\\public\\index.php')

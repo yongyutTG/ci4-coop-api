@@ -1,0 +1,76 @@
+ใน CodeIgniter 4 (CI4) การเก็บ log ที่ดีควรครอบคลุมหลายประเภท ไม่ควรเก็บแค่ response อย่างเดียว เพื่อช่วยในการ debug, audit, และวิเคราะห์ปัญหาในอนาคต ตัวอย่างประเภท log ที่ควรเก็บ เช่น
+
+### ประเภท Log ที่ควรเก็บ
+
+1. **Request Log**  
+   - ข้อมูลที่รับเข้ามา เช่น endpoint, method, parameter, user id (ถ้ามี)
+   - ตัวอย่าง: `log_message('info', 'Request: /api/member/search, params: ' . json_encode($this->request->getGet()));`
+
+2. **Response Log**  
+   - ข้อมูลที่ส่งกลับ เช่น status, message, response code (ไม่ควร log ข้อมูล sensitive)
+   - ตัวอย่าง: `log_message('info', 'Response: ' . json_encode($responseData));`
+
+3. **Error Log**  
+   - ข้อผิดพลาดที่เกิดขึ้น เช่น Exception, Validation error
+   - ตัวอย่าง: `log_message('error', '[MemberMasterController::search] Error: ' . $e->getMessage());`
+
+4. **Authentication/Authorization Log**  
+   - การ login/logout, การเข้าถึง resource ที่ไม่ได้รับอนุญาต
+
+5. **Business Event Log**  
+   - เหตุการณ์สำคัญ เช่น การสมัครสมาชิกใหม่, การแก้ไขข้อมูล
+
+### ตัวอย่างการเก็บ Log ที่เหมาะสม
+
+```php
+// ...existing code...
+public function search(){
+    $month = $this->request->getGet('month');
+    $year = $this->request->getGet('year');
+
+    // Log request
+    log_message('info', '[search] Request params: ' . json_encode(['month' => $month, 'year' => $year]));
+
+    if (empty($month) || empty($year)) {
+        $response = [
+            'status' => 'error',
+            'message' => 'กรุณาระบุเดือนและปี'
+        ];
+        log_message('warning', '[search] Missing params: ' . json_encode(['month' => $month, 'year' => $year]));
+        return $this->response->setJSON($response)->setStatusCode(400);
+    }
+
+    try {
+        $data = $this->MemberMasterModel->getMembersByMonthYear($month, $year);
+
+        if ($data) {
+            $response = [
+                'status' => 'success',
+                'message' => 'ดึงข้อมูลสำเร็จ',
+                'data' => $data,
+            ];
+            log_message('info', '[search] Success: ' . json_encode(['month' => $month, 'year' => $year]));
+            return $this->response->setJSON($response)->setStatusCode(200);
+        } else {
+            $response = [
+                'status' => 'error',
+                'message' => 'ไม่พบข้อมูล',
+                'data' => null
+            ];
+            log_message('info', '[search] No data found: ' . json_encode(['month' => $month, 'year' => $year]));
+            return $this->response->setJSON($response)->setStatusCode(404);
+        }
+    } catch (\Exception $e) {
+        log_message('error', '[search] Exception: ' . $e->getMessage());
+        return $this->response->setJSON([
+            'status' => 'error',
+            'message' => 'เกิดข้อผิดพลาดในการดึงข้อมูล'
+        ])->setStatusCode(500);
+    }
+}
+// ...existing code...
+```
+
+**สรุป:**  
+ควรเก็บ log ทั้ง request, response, error, และ event สำคัญ 
+เพื่อช่วยในการตรวจสอบย้อนหลังและแก้ไขปัญหาได้ง่ายขึ้น ไม่ควร log ข้อมูลที่เป็นความลับหรือ sensitive data.
